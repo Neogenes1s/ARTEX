@@ -9,7 +9,7 @@ offen() { timeout 4 bash -c "exec 3<>/dev/tcp/$1/$2" 2>/dev/null; }
 pruefe() { # Name, Ziel, Port
   if offen "$2" "$3"; then echo "LÜCKE  $1 ($2:$3) erreichbar"; LUECKEN=$((LUECKEN+1)); else echo "dicht  $1 ($2:$3)"; fi
 }
-for p in 22 135 139 445 3389 5985 8080 11434; do pruefe "Windows-Host" 10.66.0.1 $p; done
+for p in 22 135 139 445 2179 3389 5040 5357 5985 7680 8080 11434 49664; do pruefe "Windows-Host" 10.66.0.1 $p; done
 for p in 22 80 443 445 3389; do pruefe "Host im LAN" "$HOST_LAN" $p; done
 for p in 53 80 443; do pruefe "LAN-Gateway" "$LAN_GW" $p; done
 pruefe "Internet (Cloudflare)" 1.1.1.1 443
