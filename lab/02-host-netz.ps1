@@ -1,7 +1,7 @@
 ﻿# ArtexLab Phase 2: Host-Netz für die Pentest-VM (läuft als SYSTEM nach dem Neustart, einmalig).
 # - Interner Hyper-V-Switch "ArtexLab", Host-Adresse 10.66.0.1/24, kein IPv6, kein SMB auf dieser Karte
-# - Firewall: aus der VM nur TCP 1234 (LM Studio über portproxy), alles andere gesperrt
-# - portproxy 10.66.0.1:1234 -> 127.0.0.1:1234
+# - Firewall: aus der VM nur TCP 1234 (portproxy zum LLM-Filter), alles andere gesperrt
+# - portproxy 10.66.0.1:1234 -> 127.0.0.1:1236 (llm-filter.py lässt nur /v1/models und /v1/chat/completions zu LM Studio)
 # Idempotent, mit Wiederholung. Prüft das Ergebnis; nur wenn alles stimmt, entfernt sich die Aufgabe selbst.
 $ErrorActionPreference = 'Stop'
 $Root    = 'C:\ProgramData\ArtexLab'
@@ -9,6 +9,7 @@ $Log     = Join-Path $Root 'phase2.log'
 $Sw      = 'ArtexLab'
 $HostIp  = '10.66.0.1'
 $LlmPort = 1234
+$FilterPort = 1236
 function Log($m) { "$(Get-Date -Format s) $m" | Add-Content -Path $Log -Encoding utf8 }
 
 function Get-LabNic {
@@ -60,9 +61,9 @@ function Invoke-Phase2 {
     New-NetFirewallRule @common -DisplayName 'ArtexLab: LLM erlauben' -Protocol TCP -LocalAddress $HostIp -LocalPort $LlmPort -RemoteAddress '10.66.0.0/24' -Action Allow | Out-Null
     Log 'Firewall-Regeln gesetzt'
 
-    # LM Studio hört nur auf 127.0.0.1; portproxy reicht genau diesen Port an die VM-Karte
+    # Die VM erreicht nur den LLM-Filter auf 127.0.0.1, nie LM Studio direkt
     & netsh interface portproxy delete v4tov4 listenaddress=$HostIp listenport=$LlmPort 2>$null | Out-Null
-    & netsh interface portproxy add v4tov4 listenaddress=$HostIp listenport=$LlmPort connectaddress=127.0.0.1 connectport=$LlmPort | Out-Null
+    & netsh interface portproxy add v4tov4 listenaddress=$HostIp listenport=$LlmPort connectaddress=127.0.0.1 connectport=$FilterPort | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "netsh portproxy add: Exit $LASTEXITCODE" }
 
     # --- Ergebnis prüfen: nur wenn alles stimmt, gilt Phase 2 als fertig ---
@@ -76,7 +77,7 @@ function Invoke-Phase2 {
     $fwd = Get-NetIPInterface | Where-Object Forwarding -eq 'Enabled' | ForEach-Object InterfaceAlias
     Log ("Weiterleitung aktiv auf (Info): " + ($fwd -join ', '))
     $pp = (& netsh interface portproxy show v4tov4) -join "`n"
-    if ($pp -notmatch "10\.66\.0\.1\s+$LlmPort\s+127\.0\.0\.1\s+$LlmPort") { $fehler += 'portproxy fehlt' }
+    if ($pp -notmatch "10\.66\.0\.1\s+$LlmPort\s+127\.0\.0\.1\s+$FilterPort") { $fehler += 'portproxy fehlt' }
     $prof = Get-NetFirewallProfile
     $aus = $prof | Where-Object { -not $_.Enabled } | ForEach-Object Name
     if ($aus) { $fehler += "Firewall-Profil aus: $($aus -join ', ')" }
