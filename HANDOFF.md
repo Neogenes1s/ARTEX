@@ -1,7 +1,7 @@
 <!-- RESUME -->
 ## RESUME (Stand 2026-12-10, Branch `lab`)
 
-**Ziel:** Abgeschottete Pentest-Umgebung für unsere eigenen Apps mit ARTEX (Fork Neogenes1s/ARTEX). Aus der Sandbox darf nichts ausbrechen.
+**Goal:** Abgeschottete Pentest-Umgebung, in der ARTEX unsere eigenen Apps prüft und echte Befunde liefert, ohne dass etwas aus der Sandbox ausbricht (Fork Neogenes1s/ARTEX). Meilensteine: `docs/playbook.md` (1–3 ✅, 4 ruht beim Inhaber).
 Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. Verlauf: `docs/journal.md`.
 
 **Stand**
@@ -11,7 +11,7 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   (Stand e76e8a8a) auf 10.99.0.10:8080; LM Studio mit `qwen/qwen3.8-27b` (32k Kontext, voll auf GPU) hinter dem LLM-Filter
   (Aufgabe `ArtexLab-LLM-Filter`, 127.0.0.1:1236, portproxy 10.66.0.1:1234 → Filter, fail-closed). Prüfpunkt
   `sauber 2026-12-10 10:41 (Login eingerichtet, PrintShop als Ziel)`.
-- Kein Hintergrundlauf in der Sitzung (Beobachter gestoppt).
+- Kein Hintergrundlauf in der Sitzung (Beobachter gestoppt). 10.12. nachmittags: ARTEX-Tabelle `tasks` leer (noch kein Auftrag).
 - Selbsteinsatz (letzte 7 Tage):
   - Oberfläche: Gestaltung vor erster Änderung in 4 von 13 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
   - Gedächtnis: Recall in 406 Aufträgen, passend 292, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 3 von 256 Sitzungen
@@ -27,7 +27,9 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
    das in `FELDER` von `lab/llm-filter.py` fehlt (prüfen, ob harmlos, dann ergänzen, Probe, Filter neu starten über `07-llm-filter-autostart.ps1`).
 2. Nach dem Lauf: jeden Befund gegen den Quellcode von `C:\Dev\PrintShop_one` (Stand e76e8a8a) prüfen, echte von falschen trennen,
    kurzen Bericht (Artefakt) schreiben; Ergebnisse aus ARTEX exportieren, dann VM auf den Prüfpunkt zurücksetzen.
-3. Ungemessen nachholen, wenn Zeit: ob der Filter nach einem Windows-Neustart von selbst startet (Aufgabe bei Anmeldung).
+3. Ungemessen nachholen, wenn der Inhaber ohnehin neu startet: ob der Filter nach einem Windows-Neustart von selbst startet und
+   LM Studio das Modell lädt. Gemessen ist nur die Einrichtung (10.12.): Aufgabe `ArtexLab-LLM-Filter`, Auslöser «bei Anmeldung»
+   für den Inhaber, aktiviert, Zustand Running; sie startet `lms server start --port 1234` und den Filter, lädt aber kein Modell.
 
 **Offen beim Inhaber:**
 - Ersten ARTEX-Auftrag gegen PrintShop anlegen (Inhaber 10.12.: «wir warten noch mit dem ersten Projekt», danach «ok wie starten wir»; Vorbereitung erledigt). Werte: in System-Einstellungen «Traffic capture» an; Tasks → neu: Name `PrintShop Pentest 1`, Beschreibung `PrintShop_one, statische Web-App ohne Backend, http://10.99.0.10:8080/ (Lab-Kopie)`, Ziel `Find and prove security weaknesses of the web app and its HTTP server (headers, CSP, XSS, path traversal, information disclosure)`, Advanced: «Network target gate» On, Nebenläufigkeit 2; danach Overview → Test scope `10.99.0.10`. Empfehlung: so starten. Datum 2026-12-10.
