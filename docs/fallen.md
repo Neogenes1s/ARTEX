@@ -22,13 +22,16 @@ Lehren aus dem Aufbau der abgeschotteten Pentest-Umgebung (Branch `lab`). Je Ein
   place in a task»), weil das Panel nicht in der Sandbox läuft. Er startet erst in der abgeschotteten Task (Worker/Runner-Container),
   wo `playwright-mcp` und Chromium vorhanden sind (geprüft in `artex-artex-1`). Regel: Zum Aktivieren reicht Enable + Sichtbarkeit
   für die testenden Agenten (Main/Worker/Penetration Testing); «not connected» im Panel ist Absicht, kein Fehler. Default war aus und
-  keinem Agenten sichtbar — darum nutzte ihn niemand.
-- **Das lokale Modell halluziniert Befund-Details — immer gegen den Quellcode prüfen.** Auslöser: Pentest 1 gegen PrintShop.
-  `qwen/qwen3.8-27b` lieferte in Befund 1 ein erfundenes Login-/Rollen-Schema (`user:{email,pass,role}`, `isAdmin()`, 401/403),
-  das PrintShop gar nicht hat (kein Login, kein Backend). Die gemessenen Fakten (HTTP-Header, Banner, per `curl` belegt) waren
-  dagegen korrekt. Regel: ARTEX-Befunde dieses Modells nie als bare Münze nehmen; die PoC-/`curl`-Belege im `evidence`-Feld sind
-  vertrauenswürdiger als die Fliesstext-`summary`. Jeden Befund am Quellcode (hier `git grep` in PrintShop_one e76e8a8a) verifizieren,
-  bevor er in einen Bericht geht. Beleg: `docs/berichte/2026-12-10-printshop-pentest-1.md`.
+  keinem Agenten sichtbar — darum nutzte ihn niemand. **Nachtrag:** Enable + Sichtbarkeit leben in der VM-DB. Ein VM-Reset auf einen
+  älteren Prüfpunkt macht sie rückgängig (ebenso Traffic-Capture) — nach einem Reset neu setzen, falls gebraucht.
+- **Das lokale Modell fabriziert `observed`-Befunde — nur `executed-live` zählt, immer am Quellcode gegenprüfen.** Auslöser:
+  Pentest 1 gegen PrintShop. `qwen/qwen3.8-27b` erfand in Befund 1 eine Datei `/js/app.js` samt Inhalt (Login-/Rollen-Schema
+  `user:{email,pass,role}`, `isAdmin()`, 401/403) — PrintShop hat weder diese Datei (JS heisst `ps-core.js` …) noch ein Login.
+  Der PoC war als **`observed` (planner)** markiert = reine Modell-Behauptung. Befund 2 desselben Laufs, als **`executed-live`
+  (worker)** mit Zeitstempel, zeigte `/js/app.js → 404` und korrekte Header per `curl`. Regel: Das Unterscheidungsmerkmal ist
+  **`observed` (planner) vs. `executed-live` (worker)**, NICHT evidence vs. summary (das Fabrikat stand im evidence-Feld). Nur
+  `executed-live`-PoCs zählen; jeden `observed`-Befund am Quellcode (`git grep` in PrintShop_one e76e8a8a) gegenprüfen.
+  Beleg: `docs/berichte/2026-12-10-printshop-pentest-1.md`.
 - **ARTEX testet den HTTP-Server, nicht die Auslieferungsform.** PrintShop wird beim Inhaber als `file://` ausgeliefert (kein
   Server); der Lab-Container fährt den Dev-Server `serve.py`. Alle Pentest-1-Befunde (Banner, Directory-Listing, Header) sind
   Eigenschaften von `serve.py`, die in der realen `file://`-Auslieferung nicht existieren. Regel: Bei der Bewertung trennen,

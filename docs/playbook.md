@@ -25,6 +25,9 @@ Regeln: Jede Abschottung wird mit der Ausbruchsprobe gemessen (0 Lücken), nie n
      (`docs/berichte/2026-12-10-printshop-befunde-roh.txt`). VM auf Prüfpunkt `sauber 2026-12-10 10:41` zurückgesetzt,
      Ausbruchsprobe (neues Netz 192.168.1.x) 0 Lücken.
    - Zuteilung: Leitung (Sonnet 5.5) prüft Befunde, 1 Prüfer `sonnet`/`medium` liest den Bericht gegen. Skills: `verification-before-completion`.
-6. Ungemessenes nachgeholt
-   - Massstab: Filter startet nach einem Windows-Neustart von selbst (Aufgabe `ArtexLab-LLM-Filter`, bei Anmeldung) und lädt das Modell bei Bedarf, gemessen mit `test_llm_filter.py` gegen den echten Port; LLM-Qualität von `qwen3.8-27b` an einer Übungs-App mit bekannten Lücken gemessen (Trefferzahl).
-   - Zuteilung: Leitung (Sonnet 5.5); Neustart nur, wenn der Inhaber ohnehin neu startet. Dauer geschätzt: 1 h.
+6. Ungemessenes nachgeholt (teils erledigt)
+   - Massstab: (a) Filter startet nach einem Windows-Neustart von selbst — **✅ gemessen 10.12.**: LastBoot 16:27, Filter-Prozess
+     16:28 über die Anmelde-Task. Modell lädt die Task nicht (bekannt); ob sie es tun soll, entscheidet der Inhaber (17 GB VRAM je
+     Login). (b) **Offen:** LLM-Qualität von `qwen3.8-27b` an einer Übungs-App mit **bekannten** Lücken gemessen (Trefferzahl gegen
+     die bekannte Lückenliste). Ziel-App wählt der Inhaber.
+   - Zuteilung: Leitung (Sonnet 5.5). Dauer geschätzt: 1–2 h für den Übungs-Lauf.
