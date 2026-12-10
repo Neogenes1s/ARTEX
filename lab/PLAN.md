@@ -53,6 +53,15 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
         Sperre «alles auf 10.99» hielt darum auch die App ab, die erste Absender-Sperre verwarf Antworten. Beides behoben.
 - [x] Kaltstart mit Ziel: Dienst aktiv, ziel0 da, Regeln da, 4 Container oben, Probe VM und Ziel-Netz 0 Lücken
 - [x] Prüfpunkt `sauber 2026-12-10 08:48 (PrintShop e76e8a8a als Ziel)` (ersetzt 08:29)
+- [x] Panel-Sprache (Inhaber 10.12.: Setup war Französisch): ARTEX hat kein Deutsch; die Erkennung nahm bei `de-CH, de, fr…`
+      die erste vorhandene Sprache, also Französisch. Geändert in `web/src/i18n/index.ts`: nur die erste Browser-Sprache zählt,
+      sonst Englisch. Test `web/scripts/i18n.test.mjs` war rot (actual 'fr'), danach 12/12 grün; TS-Prüfer (sonnet) ohne Befund.
+      Im Browser-Fenster mit `de, de-CH, de-DE, fr-CH` zeigt /setup jetzt Englisch.
+- Offline neu bauen in der VM: `grep -v "^# syntax=" Dockerfile > /tmp/Dockerfile.offline`, dann
+  `docker build -t artex:local -f /tmp/Dockerfile.offline .` (die Syntax-Zeile lädt sonst ein Frontend aus dem Internet);
+  geänderte Dateien vorher per scp nach `~/ARTEX` (die VM hat keinen Zugang zu GitHub). Nach jedem Neustart des Panels
+  ist das Setup-Token neu: `C:\ArtexLab\setup-token.txt` wird nachgeführt.
+- [ ] Deutsche Übersetzung des Panels (rund 2800 Texte, `web/src/i18n/locales/de.json`): nicht gemacht
 - [ ] Erster Login im Panel mit dem Einmal-Token (`C:\ArtexLab\setup-token.txt`), Admin-Passwort setzen
 - [ ] Erster ARTEX-Auftrag gegen PrintShop: Ziel `http://10.99.0.10:8080/`, Test-Scope `10.99.0.10` (sonst lehnt der Proxy ab).
       Hinweis: PrintShop ist eine reine Browser-App ohne Backend; die Angriffsfläche ist der statische Server und der Browser-Teil.

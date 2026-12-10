@@ -67,7 +67,7 @@ test("Chinese browser tags, fallback languages, invalid preferences and blocked 
   for (const tag of ["zh", "zh-CN", "zh-SG", "zh-Hans-CN", "ZH-cn"]) {
     assert.equal(load({ languages: [tag] }).api.locale, "zh-CN");
   }
-  assert.equal(load({ saved: "invalid", languages: ["de-DE", "zh-CN"] }).api.locale, "zh-CN");
+  assert.equal(load({ saved: "invalid", languages: ["zh-CN", "de-DE"] }).api.locale, "zh-CN");
   assert.equal(load({ blocked: true, languages: ["zh-CN"] }).api.locale, "zh-CN");
   assert.equal(load({ languages: null, language: "zh-CN" }).api.locale, "zh-CN");
   assert.equal(load({ languages: [], language: "zh-CN" }).api.locale, "en");
@@ -90,7 +90,7 @@ test("Portuguese browser tags, fallback languages and blocked storage", () => {
   for (const tag of ["pt", "pt-BR", "pt-PT", "PT-br"]) {
     assert.equal(load({ languages: [tag] }).api.locale, "pt-BR");
   }
-  assert.equal(load({ saved: "invalid", languages: ["de-DE", "pt-BR"] }).api.locale, "pt-BR");
+  assert.equal(load({ saved: "invalid", languages: ["pt-BR", "de-DE"] }).api.locale, "pt-BR");
   assert.equal(load({ blocked: true, languages: ["pt-BR"] }).api.locale, "pt-BR");
   assert.equal(load({ languages: null, language: "pt-BR" }).api.locale, "pt-BR");
   assert.equal(load({ languages: [], language: "pt-BR" }).api.locale, "en");
@@ -108,11 +108,19 @@ test("saved French preference wins and sets the document and Intl locale", () =>
   assert.equal(api.t("__proto__"), "__proto__");
 });
 
+test("only the first browser language counts; an unsupported first language falls back to English", () => {
+  // Swiss German browser: de-CH, de, fr, en. German has no dictionary, so English, not the second-listed French.
+  assert.equal(load({ languages: ["de-CH", "de", "fr", "en"] }).api.locale, "en");
+  assert.equal(load({ languages: ["de-DE", "zh-CN"] }).api.locale, "en");
+  assert.equal(load({ languages: ["fr-CH", "de-CH"] }).api.locale, "fr");
+  assert.equal(load({ saved: "fr", languages: ["de-CH"] }).api.locale, "fr");
+});
+
 test("French browser tags, fallback languages and blocked storage", () => {
   for (const tag of ["fr", "fr-FR", "fr-CA", "fr-BE", "FR-ch"]) {
     assert.equal(load({ languages: [tag] }).api.locale, "fr");
   }
-  assert.equal(load({ saved: "invalid", languages: ["de-DE", "fr-FR"] }).api.locale, "fr");
+  assert.equal(load({ saved: "invalid", languages: ["fr-FR", "de-DE"] }).api.locale, "fr");
   assert.equal(load({ blocked: true, languages: ["fr-FR"] }).api.locale, "fr");
   assert.equal(load({ languages: null, language: "fr-FR" }).api.locale, "fr");
   assert.equal(load({ languages: [], language: "fr-FR" }).api.locale, "en");

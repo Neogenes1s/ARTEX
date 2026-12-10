@@ -61,16 +61,16 @@ function detectLocale(): Locale {
   } catch {
     /* storage blocked: fall through to the browser language */
   }
-  for (const lang of window.navigator.languages ?? [window.navigator.language]) {
-    const tag = lang?.toLowerCase();
-    const base = tag?.split("-")[0];
-    // Prefer a full BCP 47 match, then the available locale for that language.
-    const match =
-      LOCALES.find((l) => l.code.toLowerCase() === tag) ??
-      LOCALES.find((l) => l.code.toLowerCase().split("-")[0] === base);
-    if (match) return match.code;
-  }
-  return DEFAULT_LOCALE;
+  // Only the first (preferred) browser language counts. Without a dictionary for it, use English rather than a
+  // lower-ranked language: a Swiss German browser (de-CH, de, fr, en) would otherwise get French.
+  const languages = window.navigator.languages;
+  const tag = (languages ? languages[0] : window.navigator.language)?.toLowerCase();
+  const base = tag?.split("-")[0];
+  // Prefer a full BCP 47 match, then the available locale for that language.
+  const match =
+    LOCALES.find((l) => l.code.toLowerCase() === tag) ??
+    LOCALES.find((l) => l.code.toLowerCase().split("-")[0] === base);
+  return match ? match.code : DEFAULT_LOCALE;
 }
 
 export const locale: Locale = detectLocale();
