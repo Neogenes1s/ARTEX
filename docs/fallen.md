@@ -10,6 +10,8 @@ Lehren aus dem Aufbau der abgeschotteten Pentest-Umgebung (Branch `lab`). Je Ein
   Anfrage für `host:port` freigeben UND (2) auf der Auftragsseite den **Scope-Eintrag** `10.99.0.10/32` («Scope approval needed»)
   freigeben. Erst nach beidem wechselt der Status auf «Exploring» («Scope approved. Worker egress opens on the task's next command»).
   Regel: Nach dem Anlegen die Auftragsseite auf «Scope approval needed» und das Dashboard auf «Pending approvals» prüfen, beide freigeben.
+  Nachtrag 16:15: Nach einem VM-Neustart kam die **Scope-Freigabe** erneut (deny-by-default), die Egress-/target_fingerprint-Freigabe
+  blieb. Also beim Wiederanlauf die Auftragsseite immer auf «Scope approval needed» prüfen und neu freigeben.
 - **ARTEX-Regel «Delete critical system directories» blockiert harmloses `rm -f /tmp/...`.** Auslöser: Info-Disclosure-Agent wollte
   ein Probeskript mit `rm -f /tmp/probe_body.bin` schreiben (Write-Tool). Fehler: Das eingebaute Deny-Muster (`db/db.go`,
   `\brm\b[^"'\n]{0,60}["'\s](/|...)`) trifft schon den führenden `/` und lehnte den Write ab (Denied). Das ist Schutz, kein Ausbruch;

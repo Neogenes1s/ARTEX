@@ -20,6 +20,10 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
 - 10.12. ~15:25: Auftrag 1 auf Wunsch des Inhabers pausiert (DB `paused=true`), Beobachter gestoppt, VM `artex-lab` sauber
   heruntergefahren (Docker erst gestoppt, dann `shutdown`; `Get-VM` State Off). Noch kein HTTP-Verkehr und kein Befund.
   Rechner darf aus. Weiter nach «Wiederanlauf nach Herunterfahren» unten.
+- 10.12. ~16:15: wieder online (Inhaber «ARTEX kann weitermachen»). VM gestartet, Modell geladen (lms ps IDLE, 32k), Filter 12/12,
+  4 Container oben. Auftrag 1 fortgesetzt (Status «Exploring», Worker laufen: XSS, Path Traversal, HTTP-Audit, Info-Disclosure).
+  LEHRE: Nach dem Neustart war die **Scope-Freigabe** `10.99.0.10/32` erneut nötig (die Egress-/target_fingerprint-Freigabe blieb);
+  erneut freigegeben (Inhaber online + frühere Freigabe). Beobachter neu scharf. Noch kein Befund.
 - Selbsteinsatz (letzte 7 Tage):
   - Oberfläche: Gestaltung vor erster Änderung in 4 von 13 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
   - Gedächtnis: Recall in 406 Aufträgen, passend 292, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 3 von 256 Sitzungen
