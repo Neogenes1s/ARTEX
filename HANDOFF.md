@@ -36,6 +36,12 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   - Weiche: 85 Hinweise, 47 befolgt (55 %) (Ziel ≥ 80 %)
   - Code-Commits mit Prüfung: 199 von 199 (100 %) (Ziel ≥ 80 %); Doku-Commits: 546
 
+- 10.12. ~18:00: Auftrag 1 vom Inhaber abgeschlossen (nach ~2,5 h, 2 Befunde beide low). Leitung pausiert, beide Befunde gegen
+  `C:\Dev\PrintShop_one` (e76e8a8a) geprüft, Bericht `docs/berichte/2026-12-10-printshop-pentest-1.md`. Ergebnis: kein echter
+  Mangel; beide Befunde nur der Dev-Server `serve.py` (Banner, Directory-Listing, Header), nicht die `file://`-Auslieferung.
+  Befund 1 enthielt ein **halluziniertes** Login-/Rollen-Schema (PrintShop hat kein Login) — Modell-Qualitätshinweis für
+  Meilenstein 6. Abschottung hielt: 0 Egress-/Filter-Ablehnungen. Offen: VM auf Prüfpunkt `sauber 2026-12-10 10:41` zurücksetzen.
+
 **Wiederanlauf nach Herunterfahren (10.12. ~15:20, Auftrag 1 läuft)**
 0. Reihenfolge am Host: (a) `lms load qwen/qwen3.8-27b --gpu max -c 32768 --identifier qwen/qwen3.8-27b --yes` (Autostart lädt kein
    Modell); (b) Modell über den Filter prüfen `ARTEXLAB_FILTER_ZIEL=10.66.0.1:1234 python -I lab/proben/test_llm_filter.py` → 12/12;

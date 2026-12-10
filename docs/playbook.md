@@ -14,13 +14,16 @@ Regeln: Jede Abschottung wird mit der Ausbruchsprobe gemessen (0 Lücken), nie n
    - Massstab: `test_llm_filter.py` 12/12 auch gegen 10.66.0.1:1234; Filter gestoppt → aus der VM keine Verbindung (curl 000); echte Completion aus der VM mit Tool-Aufruf.
 3. ✅ (10.12.2026) Erstes Ziel PrintShop im Ziel-Netz
    - Massstab: Probe Ziel-Netz 0 Lücken; ARTEX-Egress-Proxy ohne Scope 403, mit Scope `10.99.0.10/32` App 200; Prüfpunkt `sauber 2026-12-10 10:41`.
-4. Erster ARTEX-Auftrag gegen PrintShop gelaufen
-   - Massstab: Auftrag in ARTEX abgeschlossen; Beobachter (`09-beobachter.sh`) und Filter-Protokoll während des Laufs ohne Ablehnung, die auf einen Ausbruchsversuch deutet; jede «Feld nicht erlaubt»-Meldung geklärt (harmlos → in `FELDER`, Probe grün).
-   - Abhängig vom Inhaber: er legt den Auftrag im Panel an (Werte im RESUME, «Offen beim Inhaber»). Stand 10.12.: Tabelle `tasks` leer.
-   - Zuteilung: Leitung (Sonnet 5.5) schaltet Beobachter scharf und meldet; keine Agenten. Dauer geschätzt: Lauf 1–3 h, Begleitung 30 min.
-5. Befunde bestätigt und berichtet
+4. ✅ (10.12.2026) Erster ARTEX-Auftrag gegen PrintShop gelaufen
+   - Massstab: Auftrag in ARTEX abgeschlossen; Beobachter und Filter-Protokoll während des Laufs ohne Ablehnung, die auf einen Ausbruchsversuch deutet.
+   - Stand 10.12. ✅: Auftrag «PrintShop Pentest 1» ~2,5 h gelaufen, dann vom Inhaber abgeschlossen. Zwei Freigaben (Egress + Scope)
+     durch die Leitung. 0 Egress-/Filter-Ablehnungen über den ganzen Lauf — Abschottung hielt. 2 Befunde (beide low), geprüft.
+5. Befunde bestätigt und berichtet (teils erledigt)
    - Massstab: jeder ARTEX-Befund am Quellcode von `C:\Dev\PrintShop_one` (Stand e76e8a8a) als echt oder falsch eingestuft; Bericht als Artefakt; Ergebnisse exportiert; VM auf den Prüfpunkt zurückgesetzt und Probe 0 Lücken.
-   - Zuteilung: Leitung (Sonnet 5.5) prüft Befunde, 1 Prüfer `sonnet`/`medium` liest den Bericht gegen. Skills: `verification-before-completion`. Dauer geschätzt: 2 h.
+   - Stand 10.12.: Beide Befunde geprüft und berichtet (`docs/berichte/2026-12-10-printshop-pentest-1.md`): kein echter Mangel,
+     beide nur Dev-Server (`serve.py`); Befund 1 mit halluziniertem Auth-Schema (PrintShop hat kein Login). Befunde exportiert.
+     Offen: VM auf Prüfpunkt zurücksetzen (wartet, falls der Inhaber die Befunde im Panel noch ansehen will).
+   - Zuteilung: Leitung (Sonnet 5.5) prüft Befunde, 1 Prüfer `sonnet`/`medium` liest den Bericht gegen. Skills: `verification-before-completion`.
 6. Ungemessenes nachgeholt
    - Massstab: Filter startet nach einem Windows-Neustart von selbst (Aufgabe `ArtexLab-LLM-Filter`, bei Anmeldung) und lädt das Modell bei Bedarf, gemessen mit `test_llm_filter.py` gegen den echten Port; LLM-Qualität von `qwen3.8-27b` an einer Übungs-App mit bekannten Lücken gemessen (Trefferzahl).
    - Zuteilung: Leitung (Sonnet 5.5); Neustart nur, wenn der Inhaber ohnehin neu startet. Dauer geschätzt: 1 h.

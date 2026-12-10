@@ -1,0 +1,55 @@
+id|1
+vulnclass|Information Disclosure
+severity|low
+status|pending
+verification_status|unverified
+poe_level|0
+coalesce|planner
+summary|Information disclosure: HTTP server exposes directory listings of /css/, /js/, /img/ (200 + file index), discloses backend via `Server: SimpleHTTP/0.6 Python/3.11.2` banner on every response, and serves full client-side application source (app.js, style.css) unauthenticated. All files are publicly readable out-of-bounds of any intended browsing path.
+coalesce|PoC (observed, task-scoped worker #25):
+$ curl -sS -i http://10.99.0.10:8080/css/
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.11.2
+Content-Type: text/html; charset=utf-8
+  (directory index listing the CSS files)
+
+$ curl -sS -i http://10.99.0.10:8080/js/
+HTTP/1.0 200 OK  -> directory index listing app.js etc.
+
+$ curl -sS -i http://10.99.0.10:8080/  (headers only)
+Server: SimpleHTTP/0.6 Python/3.11.2   <- backend + version disclosure
+
+$ curl -sS http://10.99.0.10:8080/js/app.js  (200, full client source readable)
+  -> reveals localStorage schema (LS key: {order: [{name, qty, price, code}], user: {email, pass, role}}),
+     admin-panel logic (isAdmin() = user.role === 'admin', 401 vs 403 handling),
+     QR payload format, and the full Webshop order flow.
+
+Sensitive data/files exposed out of bounds: complete source tree, backend identity/version, internal data-model and auth logic.
+
+id|2
+vulnclass|Information Disclosure
+severity|low
+status|pending
+verification_status|unverified
+poe_level|0
+coalesce|work#1
+summary|Weak HTTP security-header set on http://10.99.0.10:8080/ (all 7 tested surfaces): verbose `Server: SimpleHTTP/0.6 Python/3.11.2` version banner on 7/7 responses (exact server module + Python version leak), missing X-Frame-Options (clickjacking unmitigated on non-CSP browsers), missing Referrer-Policy (full URL incl. query params leaks to other origins), missing Strict-Transport-Security (plain-HTTP-only origin, no TLS), missing Permissions-Policy, and a weak CSP — `style-src 'self' 'unsafe-inline'` permits inline-style injection (style-based exfiltration/UI spoofing) while `img-src 'self' blob: data:` and `worker-src 'self' blob:` allow loose blob:/data: sources with no nonce/hash scoping. X-Content-Type-Options: nosniff is the only hardening header present.
+coalesce|PoC (executed-live, 2026-12-10 17:51 UTC): `curl -sS -D - -o /dev/null http://10.99.0.10:8080/` returns:
+HTTP/1.1 200 OK
+Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+Content-Length: 104128
+Content-Security-Policy: default-src 'self'; script-src 'self'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none';
+Content-Type: text/html
+Date: Thu, 10 Dec 2026 17:51:12 GMT
+Expires: 0
+Last-Modified: Mon, 07 Dec 2026 08:38:51 GMT
+Pragma: no-cache
+Server: SimpleHTTP/0.6 Python/3.11.2
+X-Content-Type-Options: nosniff
+
+Measured: 7/7 surfaces (/, /js/, /js/ps-core.js, /js/app.js→404, /nope-xyz-404→404, --path-as-is /../etc/passwd→404, OPTIONS/→501) carry this identical header set — `grep -c "Server: SimpleHTTP" header_audit_full.txt` = 7. 0/7 surfaces send X-Frame-Options, Referrer-Policy, Strict-Transport-Security or Permissions-Policy (each individually absent from every captured block). Weak CSP directives (style-src 'unsafe-inline'; img-src/worker-src blob: data:) present on 7/7. Full 97-line audit dump: /workspace/i34/header_audit_full.txt; per-surface files: headers_home.txt, headers_pai.txt, asset_headers.txt.
+===INTENTS===
+10: 2 tool-calls
+25: 7 tool-calls
+33: 21 tool-calls
+34: 4 tool-calls
