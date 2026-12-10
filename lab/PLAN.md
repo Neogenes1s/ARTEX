@@ -59,11 +59,12 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
       Im Browser-Fenster mit `de, de-CH, de-DE, fr-CH` zeigt /setup jetzt Englisch.
 - Offline neu bauen in der VM: `grep -v "^# syntax=" Dockerfile > /tmp/Dockerfile.offline`, dann
   `docker build -t artex:local -f /tmp/Dockerfile.offline .` (die Syntax-Zeile lädt sonst ein Frontend aus dem Internet);
-  geänderte Dateien vorher per scp nach `~/ARTEX` (die VM hat keinen Zugang zu GitHub). Nach jedem Neustart des Panels
-  ist das Setup-Token neu: `C:\ArtexLab\setup-token.txt` wird nachgeführt.
+  geänderte Dateien vorher per scp nach `~/ARTEX` (die VM hat keinen Zugang zu GitHub).
 - Deutsche Übersetzung des Panels: entfällt (Inhaber 10.12.: «englisch reicht uns»)
-- [ ] Erster Login im Panel mit dem Einmal-Token (`C:\ArtexLab\setup-token.txt`), Admin-Passwort setzen
-- [ ] Erster ARTEX-Auftrag gegen PrintShop: Ziel `http://10.99.0.10:8080/`, Test-Scope `10.99.0.10` (sonst lehnt der Proxy ab).
+- [x] Login eingerichtet (Inhaber 10.12.; Panel meldet `initialized: true`); verbrauchte Token-Datei gelöscht
+- [x] Prüfpunkt `sauber 2026-12-10 10:41 (Login eingerichtet, PrintShop als Ziel)` (ersetzt 08:48)
+- [ ] Erster ARTEX-Auftrag gegen PrintShop **ruht (Inhaber 10.12.: «wir warten noch mit dem ersten Projekt»)**.
+      Dann: Ziel `http://10.99.0.10:8080/`, Test-Scope `10.99.0.10` (sonst lehnt der Proxy ab).
       Hinweis: PrintShop ist eine reine Browser-App ohne Backend; die Angriffsfläche ist der statische Server und der Browser-Teil.
 - Neue Ziele: eigenes Docker-Netz aus 10.98.0.0/16, Port auf 10.99.0.10:8080–8099 veröffentlichen, Proben wiederholen.
 - [ ] Erster ARTEX-Auftrag: Filter-Protokoll auf «Feld nicht erlaubt» prüfen (welche Felder ARTEX schickt, ist nicht vollständig bekannt)
@@ -82,5 +83,5 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
 Pfade über den Filter; die Inferenz in LM Studio bleibt Angriffsfläche.
 
 **Offen beim Inhaber**
-- Erster Login im Panel http://10.66.0.10:8787 mit dem Einmal-Token aus `C:\ArtexLab\setup-token.txt`; das Admin-Passwort setzt der Inhaber selbst.
+- Startzeichen für den ersten Auftrag gegen PrintShop.
 - Ungemessen: ob der Filter nach einem Windows-Neustart von selbst startet (Aufgabe bei Anmeldung); falls nicht, ist das LLM aus der VM weg (fail-closed).
