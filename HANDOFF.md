@@ -17,6 +17,9 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   (VM-Container/Egress, LLM-Filter, Auftragsstatus; je 30 min, neu scharf schalten). Fehlalarm: ARTEX-Deny-Regel «Delete critical
   system directories» blockierte ein `rm -f /tmp/...` im Probeskript des Agenten (Schutz, kein Ausbruch; `docs/fallen.md`).
   Hinweis: `tasks.status` in der DB bleibt «created», der Laufzustand steht nur im Panel/API (`resolvedTaskStatus`).
+- 10.12. ~15:25: Auftrag 1 auf Wunsch des Inhabers pausiert (DB `paused=true`), Beobachter gestoppt, VM `artex-lab` sauber
+  heruntergefahren (Docker erst gestoppt, dann `shutdown`; `Get-VM` State Off). Noch kein HTTP-Verkehr und kein Befund.
+  Rechner darf aus. Weiter nach «Wiederanlauf nach Herunterfahren» unten.
 - Selbsteinsatz (letzte 7 Tage):
   - Oberfläche: Gestaltung vor erster Änderung in 4 von 13 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
   - Gedächtnis: Recall in 406 Aufträgen, passend 292, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 3 von 256 Sitzungen
