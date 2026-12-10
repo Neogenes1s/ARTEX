@@ -40,7 +40,9 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   `C:\Dev\PrintShop_one` (e76e8a8a) geprüft, Bericht `docs/berichte/2026-12-10-printshop-pentest-1.md`. Ergebnis: kein echter
   Mangel; beide Befunde nur der Dev-Server `serve.py` (Banner, Directory-Listing, Header), nicht die `file://`-Auslieferung.
   Befund 1 enthielt ein **halluziniertes** Login-/Rollen-Schema (PrintShop hat kein Login) — Modell-Qualitätshinweis für
-  Meilenstein 6. Abschottung hielt: 0 Egress-/Filter-Ablehnungen. Offen: VM auf Prüfpunkt `sauber 2026-12-10 10:41` zurücksetzen.
+  Meilenstein 6. Abschottung hielt: 0 Egress-/Filter-Ablehnungen.
+- 10.12. ~18:15: VM auf Prüfpunkt `sauber 2026-12-10 10:41` zurückgesetzt (Inhaber), Auftrag damit weg (DB sauber). Container oben,
+  Ausbruchsprobe im neuen Netz (Host 192.168.1.10, GW 192.168.1.1) → 0 Lücken. Umgebung bereit fürs nächste Ziel. Meilenstein 4+5 ✅.
 
 **Wiederanlauf nach Herunterfahren (10.12. ~15:20, Auftrag 1 läuft)**
 0. Reihenfolge am Host: (a) `lms load qwen/qwen3.8-27b --gpu max -c 32768 --identifier qwen/qwen3.8-27b --yes` (Autostart lädt kein

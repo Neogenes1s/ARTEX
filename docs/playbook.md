@@ -18,11 +18,12 @@ Regeln: Jede Abschottung wird mit der Ausbruchsprobe gemessen (0 Lücken), nie n
    - Massstab: Auftrag in ARTEX abgeschlossen; Beobachter und Filter-Protokoll während des Laufs ohne Ablehnung, die auf einen Ausbruchsversuch deutet.
    - Stand 10.12. ✅: Auftrag «PrintShop Pentest 1» ~2,5 h gelaufen, dann vom Inhaber abgeschlossen. Zwei Freigaben (Egress + Scope)
      durch die Leitung. 0 Egress-/Filter-Ablehnungen über den ganzen Lauf — Abschottung hielt. 2 Befunde (beide low), geprüft.
-5. Befunde bestätigt und berichtet (teils erledigt)
+5. ✅ (10.12.2026) Befunde bestätigt und berichtet
    - Massstab: jeder ARTEX-Befund am Quellcode von `C:\Dev\PrintShop_one` (Stand e76e8a8a) als echt oder falsch eingestuft; Bericht als Artefakt; Ergebnisse exportiert; VM auf den Prüfpunkt zurückgesetzt und Probe 0 Lücken.
-   - Stand 10.12.: Beide Befunde geprüft und berichtet (`docs/berichte/2026-12-10-printshop-pentest-1.md`): kein echter Mangel,
-     beide nur Dev-Server (`serve.py`); Befund 1 mit halluziniertem Auth-Schema (PrintShop hat kein Login). Befunde exportiert.
-     Offen: VM auf Prüfpunkt zurücksetzen (wartet, falls der Inhaber die Befunde im Panel noch ansehen will).
+   - Stand 10.12. ✅: Beide Befunde geprüft und berichtet (`docs/berichte/2026-12-10-printshop-pentest-1.md`): kein echter Mangel,
+     beide nur Dev-Server (`serve.py`); Befund 1 mit halluziniertem Auth-Schema (PrintShop hat kein Login). Befunde exportiert
+     (`docs/berichte/2026-12-10-printshop-befunde-roh.txt`). VM auf Prüfpunkt `sauber 2026-12-10 10:41` zurückgesetzt,
+     Ausbruchsprobe (neues Netz 192.168.1.x) 0 Lücken.
    - Zuteilung: Leitung (Sonnet 5.5) prüft Befunde, 1 Prüfer `sonnet`/`medium` liest den Bericht gegen. Skills: `verification-before-completion`.
 6. Ungemessenes nachgeholt
    - Massstab: Filter startet nach einem Windows-Neustart von selbst (Aufgabe `ArtexLab-LLM-Filter`, bei Anmeldung) und lädt das Modell bei Bedarf, gemessen mit `test_llm_filter.py` gegen den echten Port; LLM-Qualität von `qwen3.8-27b` an einer Übungs-App mit bekannten Lücken gemessen (Trefferzahl).
