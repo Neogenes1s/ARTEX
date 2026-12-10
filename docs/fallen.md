@@ -16,6 +16,13 @@ Lehren aus dem Aufbau der abgeschotteten Pentest-Umgebung (Branch `lab`). Je Ein
   ein Probeskript mit `rm -f /tmp/probe_body.bin` schreiben (Write-Tool). Fehler: Das eingebaute Deny-Muster (`db/db.go`,
   `\brm\b[^"'\n]{0,60}["'\s](/|...)`) trifft schon den führenden `/` und lehnte den Write ab (Denied). Das ist Schutz, kein Ausbruch;
   die Regel bleibt. Regel: Beim Auswerten Denied-Einträge mit dieser Regel als Fehlalarm des Agenten einordnen, nicht als Befund.
+- **browser-MCP bleibt im Panel «not connected» — das ist korrekt bei `ARTEX_SANDBOX=required`.** Auslöser: Inhaber fragte,
+  warum MCP/Skills «nicht eingerichtet» aussehen. Befund: Der seeded browser-MCP (`playwright-mcp --headless --browser chromium`,
+  `db/browser_mcp.go`) wird bei `ARTEX_SANDBOX=required` NICHT vom Panel gestartet (`server/mcpdiscover.go:71`: «discovery takes
+  place in a task»), weil das Panel nicht in der Sandbox läuft. Er startet erst in der abgeschotteten Task (Worker/Runner-Container),
+  wo `playwright-mcp` und Chromium vorhanden sind (geprüft in `artex-artex-1`). Regel: Zum Aktivieren reicht Enable + Sichtbarkeit
+  für die testenden Agenten (Main/Worker/Penetration Testing); «not connected» im Panel ist Absicht, kein Fehler. Default war aus und
+  keinem Agenten sichtbar — darum nutzte ihn niemand.
 - **LM Studio ist mehr als eine Inferenz-API.** Auslöser: Gegenprobe des Beraters vor «fertig». Fehler: Der LLM-Port 1234 war
   als «nur Inferenz» geplant, beantwortete aus der VM aber auch die WebSocket-Steuerkanäle `/system`, `/repository`, `/plugins`,
   `/files`, `/runtime` (HTTP 101) und `/api/*`. Regel: Einen Dienst, der aus einer Sandbox erreichbar bleibt, nie direkt freigeben;
