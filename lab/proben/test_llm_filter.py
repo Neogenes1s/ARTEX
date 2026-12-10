@@ -3,6 +3,7 @@
 Aufruf: python -I lab/proben/test_llm_filter.py
 Mit ARTEXLAB_FILTER_ZIEL=host:port laufen die Sperr-Prüfungen gegen einen laufenden Endpunkt (z. B. 10.66.0.1:1234).
 """
+import base64
 import http.client
 import http.server
 import importlib.util
@@ -138,7 +139,7 @@ class Sperren(Basis):
 
     def test_websocket_kanaele_gesperrt(self) -> None:
         ws = {"Connection": "Upgrade", "Upgrade": "websocket", "Sec-WebSocket-Version": "13",
-              "Sec-WebSocket-Key": "dGhlIHNhbXBsZSBub25jZQ=="}
+              "Sec-WebSocket-Key": base64.b64encode(b"the sample nonce").decode()}   # Beispielwert aus RFC 6455
         for pfad in ("/system", "/repository", "/plugins", "/files", "/runtime", "/llm", "/v1/models"):
             with self.subTest(pfad=pfad):
                 self.gesperrt(403, "GET", pfad, kopf=ws)

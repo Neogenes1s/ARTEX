@@ -14,11 +14,9 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
 - LLM-Filter `lab/llm-filter.py` (Aufgabe `ArtexLab-LLM-Filter`, bei Anmeldung): lässt nur `GET /v1/models` und
   `POST /v1/chat/completions` mit `qwen/qwen3.8-27b` durch, schreibt den Inhalt neu (Feld-Freigabeliste), max. 4 Verbindungen,
   Fristen. Protokoll `C:\ArtexLab\llm-filter.log`.
-  - **Heute (Übergang, ohne Admin):** portproxy → 127.0.0.1:1234 = Filter; LM Studio läuft auf 1237. Nachteil: Startet LM Studio
-    vor dem Filter auf 1234, ist der Filter umgangen (fail-open).
-  - **Ziel (ein Admin-Klick):** `02-host-netz.ps1` neu anwenden (portproxy → 1236), danach
-    `07-llm-filter-autostart.ps1 -FilterPort 1236 -LmStudioPort 1234`. Dann fail-closed. Der Admin-Klick am 10.12. wurde abgebrochen.
-    Achtung: Wird 02 allein neu angewendet, zeigt der portproxy auf 1236, wo noch nichts lauscht (fail-closed, LLM aus der VM weg).
+  - **Stand seit 10.12. 08:32 (fail-closed):** portproxy 10.66.0.1:1234 → 127.0.0.1:1236 = Filter; LM Studio auf 127.0.0.1:1234
+    (Standardport). Gemessen: Filter gestoppt → aus der VM keine Verbindung (curl 000), auch nicht zu `/system`.
+  - Übergangsvariante (ohne Admin, fail-open) war Filter 1234 / LM Studio 1237; nicht mehr in Gebrauch.
 - LLM lokal: LM Studio, `qwen/qwen3.8-27b` auf der RTX 5090. Kein API-Key (Kosten ausserhalb des Abos).
 - Einrichten mit zweiter Karte am «Default Switch» (Internet), danach Karte entfernen, Prüfpunkt.
 - Ziel-Apps laufen als Container in der VM; nur ihr Netz kommt in den ARTEX-Scope. ARTEX-Docker-Sandbox bleibt zweite Schicht.
@@ -40,6 +38,7 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
 - [x] Python-Prüfer (sonnet) über den Filter: kein CRITICAL; HIGH (Slowloris) und MEDIUM (JSON neu schreiben, Feld- und
       Kopf-Freigabeliste, Log-Grenze, Nagle) umgesetzt, Proben dafür ergänzt (12 Tests grün)
 - [x] Echte Completion aus der VM über den Filter: `qwen/qwen3.8-27b` liefert korrekten Tool-Aufruf (finish `tool_calls`)
+- [x] Umleitung fail-closed (Admin 10.12. 08:32): Sperren am echten Port grün, gestreamte Completion aus der VM (193 SSE-Stücke), Probe 0 Lücken
 - [x] Kaltstart der VM: lab0 10.66.0.10, SSH-Hostkey gleich, cloud-init `disabled`, 3 Container oben, Probe VM und Container 0 Lücken
 - [x] Prüfpunkt `sauber 2026-12-10 08:29 (Filter, Kaltstart geprüft)` (ersetzt 08:11); nach Login und erster Ziel-App neu setzen
 - [ ] Erster Login im Panel mit dem Einmal-Token (`C:\ArtexLab\setup-token.txt`), Admin-Passwort setzen
@@ -62,5 +61,4 @@ Pfade über den Filter; die Inferenz in LM Studio bleibt Angriffsfläche.
 **Offen beim Inhaber**
 - Erster Login im Panel http://10.66.0.10:8787 mit dem Einmal-Token aus `C:\ArtexLab\setup-token.txt`; das Admin-Passwort setzt der Inhaber selbst.
 - Welche App zuerst getestet wird.
-- Ein Admin-Klick für die fail-closed-Umleitung des LLM-Ports (siehe Aufbau).
-- LM Studio läuft lokal jetzt auf Port 1237 (1234 gehört dem Filter).
+- Ungemessen: ob der Filter nach einem Windows-Neustart von selbst startet (Aufgabe bei Anmeldung); falls nicht, ist das LLM aus der VM weg (fail-closed).

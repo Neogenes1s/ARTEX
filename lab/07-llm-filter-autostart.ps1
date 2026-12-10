@@ -3,7 +3,7 @@
 # LM Studio läuft auf einem anderen Loopback-Port und ist für die VM nie direkt erreichbar.
 #   Übergang (ohne Admin):  Weiterleitung -> 1234; Filter 1234, LM Studio 1237
 #   Ziel (portproxy -> 1236 per 02-host-netz.ps1): Filter 1236, LM Studio 1234
-param([string]$Lab = 'C:\ArtexLab', [int]$FilterPort = 1234, [int]$LmStudioPort = 1237)
+param([string]$Lab = 'C:\ArtexLab', [int]$FilterPort = 1236, [int]$LmStudioPort = 1234)
 $ErrorActionPreference = 'Stop'
 if ($FilterPort -eq $LmStudioPort) { throw 'Filter und LM Studio brauchen verschiedene Ports' }
 $py  = (Get-Command pythonw.exe).Source
