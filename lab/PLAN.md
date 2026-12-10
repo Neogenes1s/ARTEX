@@ -61,7 +61,7 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
   `docker build -t artex:local -f /tmp/Dockerfile.offline .` (die Syntax-Zeile lädt sonst ein Frontend aus dem Internet);
   geänderte Dateien vorher per scp nach `~/ARTEX` (die VM hat keinen Zugang zu GitHub). Nach jedem Neustart des Panels
   ist das Setup-Token neu: `C:\ArtexLab\setup-token.txt` wird nachgeführt.
-- [ ] Deutsche Übersetzung des Panels (rund 2800 Texte, `web/src/i18n/locales/de.json`): nicht gemacht
+- Deutsche Übersetzung des Panels: entfällt (Inhaber 10.12.: «englisch reicht uns»)
 - [ ] Erster Login im Panel mit dem Einmal-Token (`C:\ArtexLab\setup-token.txt`), Admin-Passwort setzen
 - [ ] Erster ARTEX-Auftrag gegen PrintShop: Ziel `http://10.99.0.10:8080/`, Test-Scope `10.99.0.10` (sonst lehnt der Proxy ab).
       Hinweis: PrintShop ist eine reine Browser-App ohne Backend; die Angriffsfläche ist der statische Server und der Browser-Teil.
