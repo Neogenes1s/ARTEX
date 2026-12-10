@@ -1,5 +1,4 @@
-<!-- RESUME -->
-## RESUME (Stand 2026-12-10, Branch `lab`)
+## ArtexLab — Aufbau und Belege (Detail; der RESUME steht in `HANDOFF.md`)
 
 **Ziel:** Abgeschottete Pentest-Umgebung für unsere eigenen Apps mit ARTEX. Aus der Sandbox darf nichts ausbrechen.
 

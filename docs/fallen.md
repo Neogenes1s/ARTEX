@@ -1,0 +1,30 @@
+# Fallen (ArtexLab)
+
+Lehren aus dem Aufbau der abgeschotteten Pentest-Umgebung (Branch `lab`). Je Eintrag: Auslöser · Fehler · Regel · Beleg.
+
+## 2026-12-10
+
+- **LM Studio ist mehr als eine Inferenz-API.** Auslöser: Gegenprobe des Beraters vor «fertig». Fehler: Der LLM-Port 1234 war
+  als «nur Inferenz» geplant, beantwortete aus der VM aber auch die WebSocket-Steuerkanäle `/system`, `/repository`, `/plugins`,
+  `/files`, `/runtime` (HTTP 101) und `/api/*`. Regel: Einen Dienst, der aus einer Sandbox erreichbar bleibt, nie direkt freigeben;
+  immer einen Filter mit Pfad-Freigabeliste davor, fail-closed (portproxy zeigt auf den Filter, nicht auf den Dienst).
+  Beleg: `lab/proben/test_llm_filter.py` gegen 10.66.0.1:1234 vorher rot, danach grün.
+- **docker-proxy nimmt veröffentlichte Ports über INPUT an.** Auslöser: Ziel-App auf 10.99.0.10:8080. Fehler: Eine INPUT-Sperre
+  «alles auf 10.99.0.0/24» hielt auch die veröffentlichte App ab (DNAT-Zähler 0, INPUT-DROP-Zähler stieg). Regel: Bei Docker 26
+  mit userland-proxy Ziel-Ports in INPUT ausdrücklich erlauben, Rest sperren. Beleg: ohne Sperre HTTP 200, mit 000.
+- **Absender-Sperre ohne conntrack verwirft Antworten.** Fehler: `INPUT -s 10.98.0.0/16 -j DROP` verwarf die Antworten des Ziels an den
+  Host. Regel: Sperren gegen «Ziel baut selbst Verbindungen auf» immer mit `-m conntrack --ctstate NEW`.
+- **Offline-Docker-Build scheitert an `# syntax=docker/dockerfile:1`.** Die Zeile lädt ein Build-Frontend aus dem Internet. Regel: in
+  der VM ohne Internet mit einer Kopie ohne diese Zeile bauen (`grep -v "^# syntax="`). Basisimages mit Digest kommen aus dem Cache.
+- **ARTEX-Spracherkennung nahm die zweite Browser-Sprache.** Schweizer Browser (`de-CH, de, fr…`) bekam Französisch, weil Deutsch fehlt.
+  Regel (Fork): nur die erste Browser-Sprache zählt, sonst Englisch. Beleg: `web/scripts/i18n.test.mjs` rot (actual 'fr') → 12/12 grün.
+- **PowerShell 5.1: native Ausgabe auf stderr bricht mit `ErrorActionPreference = 'Stop'` ab.** `lms server stop 2>$null` war ein
+  Abbruch. Regel: native Befehle mit stderr über `cmd /c "... >nul 2>&1"` aufrufen.
+- **`Add-LocalGroupMember -Member` nimmt keine SecurityIdentifier.** Regel: SID zuerst in den Kontonamen übersetzen (`Translate([NTAccount])`).
+- **cloud.debian.org leitet weiter.** `curl` ohne `-L` lud eine 302-Seite (392 Bytes); erst die Prüfsumme fiel auf. Regel: `-L` und Prüfsumme immer.
+- **Flacher Klon verfolgt nur `main`.** Nach `git clone --depth` fehlte `origin/lab`; das gitleaks-Gatter hielt gepushte Commits für
+  ungepusht. Regel: nach dem ersten Push `remote.origin.fetch` um den Branch ergänzen und `git branch -u`.
+- **gitleaks meldet den WebSocket-Beispielschlüssel aus RFC 6455** (`generic-api-key`). Regel: Beispielwerte zur Laufzeit erzeugen
+  (`base64.b64encode(b"the sample nonce")`), nicht als Literal.
+- **WSL2 und Docker Desktop sind keine Sandbox gegen Ausbruch.** Alle WSL-Distros teilen VM und Kernel (hier mit ScriptLens), Root kann
+  `C:\` wieder einhängen. Regel: harte Grenze ist eine eigene Hyper-V-VM mit eigenem internem Switch.
