@@ -23,6 +23,16 @@ Lehren aus dem Aufbau der abgeschotteten Pentest-Umgebung (Branch `lab`). Je Ein
   wo `playwright-mcp` und Chromium vorhanden sind (geprüft in `artex-artex-1`). Regel: Zum Aktivieren reicht Enable + Sichtbarkeit
   für die testenden Agenten (Main/Worker/Penetration Testing); «not connected» im Panel ist Absicht, kein Fehler. Default war aus und
   keinem Agenten sichtbar — darum nutzte ihn niemand.
+- **Das lokale Modell halluziniert Befund-Details — immer gegen den Quellcode prüfen.** Auslöser: Pentest 1 gegen PrintShop.
+  `qwen/qwen3.8-27b` lieferte in Befund 1 ein erfundenes Login-/Rollen-Schema (`user:{email,pass,role}`, `isAdmin()`, 401/403),
+  das PrintShop gar nicht hat (kein Login, kein Backend). Die gemessenen Fakten (HTTP-Header, Banner, per `curl` belegt) waren
+  dagegen korrekt. Regel: ARTEX-Befunde dieses Modells nie als bare Münze nehmen; die PoC-/`curl`-Belege im `evidence`-Feld sind
+  vertrauenswürdiger als die Fliesstext-`summary`. Jeden Befund am Quellcode (hier `git grep` in PrintShop_one e76e8a8a) verifizieren,
+  bevor er in einen Bericht geht. Beleg: `docs/berichte/2026-12-10-printshop-pentest-1.md`.
+- **ARTEX testet den HTTP-Server, nicht die Auslieferungsform.** PrintShop wird beim Inhaber als `file://` ausgeliefert (kein
+  Server); der Lab-Container fährt den Dev-Server `serve.py`. Alle Pentest-1-Befunde (Banner, Directory-Listing, Header) sind
+  Eigenschaften von `serve.py`, die in der realen `file://`-Auslieferung nicht existieren. Regel: Bei der Bewertung trennen,
+  was zur Auslieferungsform gehört und was nur zum Test-Server; sonst erzeugt man Scheinbefunde.
 - **LM Studio ist mehr als eine Inferenz-API.** Auslöser: Gegenprobe des Beraters vor «fertig». Fehler: Der LLM-Port 1234 war
   als «nur Inferenz» geplant, beantwortete aus der VM aber auch die WebSocket-Steuerkanäle `/system`, `/repository`, `/plugins`,
   `/files`, `/runtime` (HTTP 101) und `/api/*`. Regel: Einen Dienst, der aus einer Sandbox erreichbar bleibt, nie direkt freigeben;
