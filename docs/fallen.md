@@ -4,6 +4,16 @@ Lehren aus dem Aufbau der abgeschotteten Pentest-Umgebung (Branch `lab`). Je Ein
 
 ## 2026-12-10
 
+- **Ein ARTEX-Auftrag mit Target gate braucht ZWEI Freigaben, sonst bleibt die Engine «Idle».** Auslöser: erster Auftrag
+  «PrintShop Pentest 1» stand nach dem Anlegen auf «Running», machte aber 0 Anfragen (Engine «Idle», 0 Befunde). Fehler: Bei
+  «Network target gate: On» und deny-by-default-Egress muss der Operator (1) unter **Approval records** die `target_fingerprint`-
+  Anfrage für `host:port` freigeben UND (2) auf der Auftragsseite den **Scope-Eintrag** `10.99.0.10/32` («Scope approval needed»)
+  freigeben. Erst nach beidem wechselt der Status auf «Exploring» («Scope approved. Worker egress opens on the task's next command»).
+  Regel: Nach dem Anlegen die Auftragsseite auf «Scope approval needed» und das Dashboard auf «Pending approvals» prüfen, beide freigeben.
+- **ARTEX-Regel «Delete critical system directories» blockiert harmloses `rm -f /tmp/...`.** Auslöser: Info-Disclosure-Agent wollte
+  ein Probeskript mit `rm -f /tmp/probe_body.bin` schreiben (Write-Tool). Fehler: Das eingebaute Deny-Muster (`db/db.go`,
+  `\brm\b[^"'\n]{0,60}["'\s](/|...)`) trifft schon den führenden `/` und lehnte den Write ab (Denied). Das ist Schutz, kein Ausbruch;
+  die Regel bleibt. Regel: Beim Auswerten Denied-Einträge mit dieser Regel als Fehlalarm des Agenten einordnen, nicht als Befund.
 - **LM Studio ist mehr als eine Inferenz-API.** Auslöser: Gegenprobe des Beraters vor «fertig». Fehler: Der LLM-Port 1234 war
   als «nur Inferenz» geplant, beantwortete aus der VM aber auch die WebSocket-Steuerkanäle `/system`, `/repository`, `/plugins`,
   `/files`, `/runtime` (HTTP 101) und `/api/*`. Regel: Einen Dienst, der aus einer Sandbox erreichbar bleibt, nie direkt freigeben;

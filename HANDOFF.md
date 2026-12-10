@@ -11,8 +11,11 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   (Stand e76e8a8a) auf 10.99.0.10:8080; LM Studio mit `qwen/qwen3.8-27b` (32k Kontext, voll auf GPU) hinter dem LLM-Filter
   (Aufgabe `ArtexLab-LLM-Filter`, 127.0.0.1:1236, portproxy 10.66.0.1:1234 → Filter, fail-closed). Prüfpunkt
   `sauber 2026-12-10 10:41 (Login eingerichtet, PrintShop als Ziel)`.
-- 10.12. 14:35: Auftrag 1 «PrintShop Pentest 1» angelegt (Inhaber) und läuft (5 Ziele, Scope `10.99.0.10/32`, Target gate an).
-  Beobachter laufen als Monitore in der Sitzung (VM-Container/Egress, LLM-Filter, Auftragsstatus; je 30 min, neu scharf schalten).
+- 10.12. 14:35: Auftrag 1 «PrintShop Pentest 1» angelegt (Inhaber), 5 Ziele, Scope `10.99.0.10/32`, Target gate an.
+  Stand ~15:15: zwei Freigaben erteilt (Leitung, freie Hand) — `target_fingerprint` für `10.99.0.10:8080` (Approval records) und
+  Scope-Eintrag `10.99.0.10/32` (Auftragsseite); danach Status «Exploring». Beobachter laufen als Monitore in der Sitzung
+  (VM-Container/Egress, LLM-Filter, Auftragsstatus; je 30 min, neu scharf schalten). Fehlalarm: ARTEX-Deny-Regel «Delete critical
+  system directories» blockierte ein `rm -f /tmp/...` im Probeskript des Agenten (Schutz, kein Ausbruch; `docs/fallen.md`).
   Hinweis: `tasks.status` in der DB bleibt «created», der Laufzustand steht nur im Panel/API (`resolvedTaskStatus`).
 - Selbsteinsatz (letzte 7 Tage):
   - Oberfläche: Gestaltung vor erster Änderung in 4 von 13 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
