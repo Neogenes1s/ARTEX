@@ -24,6 +24,13 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   - Weiche: 85 Hinweise, 47 befolgt (55 %) (Ziel ≥ 80 %)
   - Code-Commits mit Prüfung: 199 von 199 (100 %) (Ziel ≥ 80 %); Doku-Commits: 546
 
+**Wiederanlauf nach Herunterfahren (10.12. ~15:20, Auftrag 1 läuft)**
+0. Reihenfolge am Host: (a) `lms load qwen/qwen3.8-27b --gpu max -c 32768 --identifier qwen/qwen3.8-27b --yes` (Autostart lädt kein
+   Modell); (b) Modell über den Filter prüfen `ARTEXLAB_FILTER_ZIEL=10.66.0.1:1234 python -I lab/proben/test_llm_filter.py` → 12/12;
+   (c) im Panel http://10.66.0.10:8787 Auftrag 1 öffnen — Freigaben (`target_fingerprint` 10.99.0.10:8080, Scope 10.99.0.10/32)
+   bleiben erteilt; steht er auf «paused», fortsetzen; sonst feuert die Planungsrunde nach ≤10 min von selbst. Beobachter neu scharf
+   schalten (Monitore unten). Nichts neu anlegen, nichts freigeben.
+
 **Nächste Schritte**
 1. Sobald der Inhaber den ersten ARTEX-Auftrag gegen PrintShop angelegt hat: Beobachter scharf schalten — Monitor mit
    `ssh -i C:/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=C:/ArtexLab/ssh/known_hosts lab@10.66.0.10 'bash ~/09-beobachter.sh'`
