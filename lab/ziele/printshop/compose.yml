@@ -1,0 +1,28 @@
+# ArtexLab-Ziel: PrintShop_one (statische Web-App) hinter dem Projekt-eigenen serve.py (CSP, nosniff, no-cache).
+# Erreichbar nur über 10.99.0.10:8080 (Dummy-Karte ziel0 in der VM). Scope in ARTEX: 10.99.0.10
+# Basisimage: artex-worker:local (bringt Python mit; die VM hat kein Internet für ein eigenes Image).
+services:
+  printshop:
+    image: artex-worker:local
+    entrypoint: ["python3", "-I", "/srv/ziel-start.py"]
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 128
+    volumes:
+      - ./app:/srv/app:ro
+      - ./serve.py:/srv/serve.py:ro
+      - ./ziel-start.py:/srv/ziel-start.py:ro
+    ports:
+      - "10.99.0.10:8080:8766"
+    networks: [ziel]
+    restart: unless-stopped
+
+networks:
+  ziel:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.98.10.0/24

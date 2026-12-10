@@ -35,7 +35,7 @@ try {
 } finally { Remove-Item -Recurse -Force $d }
 
 if (Get-Command shellcheck -ErrorAction SilentlyContinue) {
-    foreach ($f in Get-ChildItem $lab -Filter *.sh) { & shellcheck $f.FullName; Melde ($LASTEXITCODE -eq 0) "$($f.Name): shellcheck" }
+    foreach ($f in Get-ChildItem $lab -Filter *.sh -Recurse) { & shellcheck $f.FullName; Melde ($LASTEXITCODE -eq 0) "$($f.Name): shellcheck" }
 } else { 'hinweis shellcheck fehlt' }
 "ERGEBNIS: $fehler Fehler"
 exit $fehler

@@ -1,0 +1,14 @@
+[Unit]
+Description=ArtexLab Netz für Ziel-Apps (ziel0, Sperren)
+Before=docker.service
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/artexlab-ziele.sh
+
+[Install]
+WantedBy=multi-user.target
+RequiredBy=docker.service
