@@ -15,11 +15,11 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   gemessen (startet selbst; lädt kein Modell).** Durch den Reset wieder AUS: browser-MCP-Freigabe und Traffic-Capture (bei neuem
   Auftrag neu setzen). Host-LAN jetzt 192.168.1.10 / GW 192.168.1.1.
 - Selbsteinsatz (letzte 7 Tage):
-  - Oberfläche: Gestaltung vor erster Änderung in 4 von 13 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
-  - Gedächtnis: Recall in 406 Aufträgen, passend 292, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 3 von 256 Sitzungen
-  - Spezialisten: superpowers je Sitzung mit Änderungen ausser Doku 0,5 (Ziel ≥ 1); Skill/Agent 349, davon ohne Zuruf 283
-  - Weiche: 85 Hinweise, 47 befolgt (55 %) (Ziel ≥ 80 %)
-  - Code-Commits mit Prüfung: 199 von 199 (100 %) (Ziel ≥ 80 %); Doku-Commits: 546
+  - Oberfläche: Gestaltung vor erster Änderung in 6 von 14 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
+  - Gedächtnis: Recall in 427 Aufträgen, passend 300, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 3 von 264 Sitzungen
+  - Spezialisten: superpowers je Sitzung mit Änderungen ausser Doku 0,6 (Ziel ≥ 1); Skill/Agent 327, davon ohne Zuruf 255
+  - Weiche: 82 Hinweise, 43 befolgt (52 %) (Ziel ≥ 80 %)
+  - Code-Commits mit Prüfung: 169 von 169 (100 %) (Ziel ≥ 80 %); Doku-Commits: 538
 
 **Nächste Schritte (Meilenstein 6)**
 1. Modell-Qualität an einer Übungs-App mit **bekannten** Lücken messen (nicht an PrintShop — zu wenig Angriffsfläche, und ARTEX
