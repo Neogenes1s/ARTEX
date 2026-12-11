@@ -44,5 +44,5 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
 
 **Befehle**
 - Proben: `bash lab/proben/skripte.sh` · `python -I lab/proben/test_llm_filter.py` · gegen den echten Port `ARTEXLAB_FILTER_ZIEL=10.66.0.1:1234 python -I lab/proben/test_llm_filter.py`
-- VM: `ssh -i C:/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=C:/ArtexLab/ssh/known_hosts lab@10.66.0.10`; Ausbruchsprobe dort `bash ~/04-ausbruchsprobe.sh 10.143.237.129 10.143.237.126`
+- VM: `ssh -i C:/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=C:/ArtexLab/ssh/known_hosts lab@10.66.0.10`; Ausbruchsprobe dort `bash ~/04-ausbruchsprobe.sh <Host-LAN-IP> <Gateway>` — die beiden Argumente sind die aktuelle Host-LAN-IP und ihr Gateway (zuletzt 192.168.1.10 / 192.168.1.1; wechselt mit dem Netz, per `Get-NetRoute 0.0.0.0/0` ermitteln).
 - Modell laden: `lms load qwen/qwen3.8-27b --gpu max -c 32768 --identifier qwen/qwen3.8-27b --yes`
