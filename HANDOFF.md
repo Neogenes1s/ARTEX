@@ -14,6 +14,9 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   dem LLM-Filter (`ArtexLab-LLM-Filter`, 127.0.0.1:1236, portproxy 10.66.0.1:1234, fail-closed). **Filter-Autostart nach Neustart
   gemessen (startet selbst; lädt kein Modell).** Durch den Reset wieder AUS: browser-MCP-Freigabe und Traffic-Capture (bei neuem
   Auftrag neu setzen). Host-LAN jetzt 192.168.1.10 / GW 192.168.1.1.
+- **Aufbruch 11.12.:** VM `artex-lab` heruntergefahren (State Off). **Bei Ankunft:** VM starten (`Start-VM -Name artex-lab`),
+  warten bis SSH/Docker oben (Container starten von selbst), Modell laden (`lms load qwen/qwen3.8-27b --gpu max -c 32768
+  --identifier qwen/qwen3.8-27b --yes`), Filter-Probe gegen den echten Port. Erst dann ist die Umgebung wieder einsatzbereit.
 - Selbsteinsatz (letzte 7 Tage):
   - Oberfläche: Gestaltung vor erster Änderung in 6 von 14 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
   - Gedächtnis: Recall in 427 Aufträgen, passend 300, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 3 von 264 Sitzungen
