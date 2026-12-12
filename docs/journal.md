@@ -35,3 +35,13 @@
   Filter-Ablehnungen im Auftragsfenster 0 (die 118 Log-Treffer = eigene Proben + LM-Studio-Polling). Abdeckung ungemessen (0/5 Ziele).
 - **~18:15** VM auf Prüfpunkt `sauber 2026-12-10 10:41` zurückgesetzt (Auftrag weg, DB sauber; browser-MCP/Traffic-Capture dadurch
   wieder aus). Ausbruchsprobe im neuen Netz (192.168.1.10 / GW 192.168.1.1) → 0 Lücken. Meilenstein 4+5 ✅.
+
+## 2026-12-11/12 · Aufbruch, Ankunft, Meilenstein-6-Entscheide
+- **11.12. Aufbruch:** VM heruntergefahren, Stand gesichert (`ee1ba1d`), still bis Ankunft.
+- **12.12. Ankunft:** FIRMA meldete grünes Licht. Korrektur an FIRMA: kein pausierter Auftrag (Pentest 1 war abgeschlossen + VM
+  zurückgesetzt); die Ankunft-Annahme «pausierten Auftrag fortsetzen» war veraltet. Lehre: Peer-Ankunft-Annahmen gegen den echten
+  RESUME-Stand prüfen, nicht blind übernehmen.
+- **12.12. MS6-Entscheide** (Leitung delegierte als Stufe-3-Auswahl, Veto des Inhabers möglich; advisor wegen Handoff-Schwelle
+  >500k in dieser Sitzung übersprungen, von der frischen Sitzung vor dem Bau zu holen): (a) Übungs-App = **OWASP Juice Shop**
+  (dokumentierte Lückenliste + Scoreboard, offline als Docker-Image, echtes HTTP-Backend); (b) Modell-Autoload = **nein**
+  (17 GB VRAM für Comfy). Beide als «Annahmen» im RESUME.

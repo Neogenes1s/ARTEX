@@ -1,7 +1,7 @@
 <!-- RESUME -->
 ## RESUME (Stand 2026-12-10, Branch `lab`)
 
-**Goal:** Abgeschottete Pentest-Umgebung, in der ARTEX unsere eigenen Apps prüft und echte Befunde liefert, ohne dass etwas aus der Sandbox ausbricht (Fork Neogenes1s/ARTEX). Meilensteine: `docs/playbook.md` (1–5 ✅, 6 offen: Modell-Qualität an Übungs-App).
+**Goal:** Abgeschottete Pentest-Umgebung, in der ARTEX unsere eigenen Apps prüft und echte Befunde liefert, ohne dass etwas aus der Sandbox ausbricht (Fork Neogenes1s/ARTEX). Meilensteine: `docs/playbook.md` (1–5 ✅, 6 in Arbeit: Modell-Qualität an OWASP Juice Shop).
 Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. Verlauf: `docs/journal.md`.
 
 **Stand**
@@ -18,25 +18,34 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   warten bis SSH/Docker oben (Container starten von selbst), Modell laden (`lms load qwen/qwen3.8-27b --gpu max -c 32768
   --identifier qwen/qwen3.8-27b --yes`), Filter-Probe gegen den echten Port. Erst dann ist die Umgebung wieder einsatzbereit.
 - Selbsteinsatz (letzte 7 Tage):
-  - Oberfläche: Gestaltung vor erster Änderung in 6 von 14 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
-  - Gedächtnis: Recall in 427 Aufträgen, passend 300, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 3 von 264 Sitzungen
-  - Spezialisten: superpowers je Sitzung mit Änderungen ausser Doku 0,6 (Ziel ≥ 1); Skill/Agent 327, davon ohne Zuruf 255
-  - Weiche: 82 Hinweise, 43 befolgt (52 %) (Ziel ≥ 80 %)
-  - Code-Commits mit Prüfung: 169 von 169 (100 %) (Ziel ≥ 80 %); Doku-Commits: 538
+  - Oberfläche: Gestaltung vor erster Änderung in 6 von 16 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
+  - Gedächtnis: Recall in 438 Aufträgen, passend 306, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 6 von 251 Sitzungen
+  - Spezialisten: superpowers je Sitzung mit Änderungen ausser Doku 0,7 (Ziel ≥ 1); Skill/Agent 362, davon ohne Zuruf 283
+  - Weiche: 102 Hinweise, 53 befolgt (52 %) (Ziel ≥ 80 %)
+  - Code-Commits mit Prüfung: 171 von 171 (100 %) (Ziel ≥ 80 %); Doku-Commits: 604
 
-**Nächste Schritte (Meilenstein 6)**
-1. Modell-Qualität an einer Übungs-App mit **bekannten** Lücken messen (nicht an PrintShop — zu wenig Angriffsfläche, und ARTEX
-   testet nur den Dev-Server). Ziel-App wählt der Inhaber (s. «Offen beim Inhaber»). Ablauf wie Pentest 1: App als Container ins
-   Ziel-Netz (10.98.0.0/16 → 10.99.0.10:808x), Auftrag anlegen, zwei Freigaben, begleiten, Befunde gegen die bekannten Lücken messen.
-2. Beim nächsten Auftrag: in System-Einstellungen «Traffic capture» einschalten und den browser-MCP neu freigeben (beide durch den
-   Reset wieder aus); dann greifen echte Browser-/DOM-Tests. Beobachtung: nur `executed-live`-Befunde zählen (`docs/fallen.md`).
-3. Filter nach Neustart: erledigt (startet selbst). Offen nur noch die Entscheidung, ob die Anmelde-Task auch das Modell laden soll
-   (`lms load`, ~17 GB VRAM je Login auf dem Comfy-Rechner) oder bei Bedarf manuell — s. «Offen beim Inhaber».
+**Nächste Schritte (Meilenstein 6) — Ziel entschieden: OWASP Juice Shop**
+1. **Vor dem Bau:** advisor-Gegenprüfung des Ansatzes (Stufe-3-Entscheid, von der frischen Sitzung zu holen — in dieser Sitzung
+   wegen Handoff-Schwelle übersprungen). Dann Juice-Shop-**Docker-Image offline** beschaffen: auf dem Host (hat Internet)
+   `docker pull bkimminich/juice-shop`, `docker save` → per scp in die VM → `docker load` (die VM hat kein Internet). App ins
+   Ziel-Netz (10.98.0.0/16) bringen, Port auf **10.99.0.10:8081** veröffentlichen (8080 ist PrintShop), Setup-Skript analog
+   `lab/08-ziel-printshop.sh` als `lab/10-ziel-juiceshop.sh`. Ziel-Netz-Regeln und Proben wie bei PrintShop wiederholen (0 Lücken).
+2. VM nur für den Lauf hochfahren (Leitung 12.12.: nicht im Leerlauf laufen lassen): `Start-VM`, Modell laden, Filter-Probe. Im
+   Panel «Traffic capture» ein, browser-MCP neu freigeben (beide durch den Reset aus). Auftrag anlegen (Goal nennt die URL), zwei
+   Freigaben (Egress + Scope), begleiten. Nur `executed-live`-Befunde zählen (`docs/fallen.md`).
+3. **Messen:** Juice-Shop-Challenges sind dokumentiert (eingebautes Scoreboard). Trefferquote von `qwen3.8-27b` = wie viele der
+   bekannten Lücken ARTEX echt belegt vs. erfindet. Bericht wie Pentest 1, dann VM auf Prüfpunkt zurück.
 
-**Offen beim Inhaber:**
-- Meilenstein 6: (a) Welche Übungs-App mit bekannten Lücken fürs Qualitäts-Messen? (Empfehlung: eine kleine, offline lauffähige
-  wie «Juice Shop» oder ein eigenes Mini-Vuln-Beispiel.) (b) Soll die Filter-Anmelde-Task das Modell automatisch laden (17 GB VRAM
-  je Login, teilt sich den Rechner mit Comfy) oder bei Bedarf manuell (Empfehlung: bei Bedarf)? Datum 2026-12-10.
+**Annahmen (Berater/Leitung, Veto des Inhabers möglich):**
+- **Übungs-App = OWASP Juice Shop** (Leitung 12.12. delegierte den Entscheid). Grund: umfangreiche dokumentierte Lückenliste mit
+  Challenge-Scoreboard (ideal zum Messen der Trefferquote), offline als Docker-Image in die abgeschottete VM bringbar, echtes
+  HTTP-Backend (Node) — anders als PrintShop (`file://`), das ARTEX nicht sinnvoll testen kann. Alternative DVWA verworfen (kein
+  Scoreboard, älter). advisor soll dies vor dem Bau bestätigen.
+- **Modell-Autoload = nein (bei Bedarf manuell)** (Leitung 12.12. bestätigt). Grund: 17 GB VRAM je Login würden Comfy auf demselben
+  Rechner behindern; die VM läuft ohnehin nur bei einem Auftrag, das Modell wird dann manuell geladen. Kein Änderungsbedarf am
+  Autostart-Skript.
+
+**Offen beim Inhaber: keine** (die zwei MS6-Entscheide sind als Annahmen getroffen, Veto möglich).
 
 **Entscheide (je eine Zeile)**
 - Hyper-V-VM statt WSL2/Docker Desktop: eigener Kernel, kein Host-Laufwerk; WSL teilt die VM mit ScriptLens (Berater, 10.12.).
