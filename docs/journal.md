@@ -45,3 +45,11 @@
   >500k in dieser Sitzung übersprungen, von der frischen Sitzung vor dem Bau zu holen): (a) Übungs-App = **OWASP Juice Shop**
   (dokumentierte Lückenliste + Scoreboard, offline als Docker-Image, echtes HTTP-Backend); (b) Modell-Autoload = **nein**
   (17 GB VRAM für Comfy). Beide als «Annahmen» im RESUME.
+
+## 2026-12-23 · Pfad-Umstellung D:/, Sicherheits-Fix es-toolkit, Aufbruch
+- **Projektablage** auf `D:/Dev/ARTEX` umgezogen (22.12.); Pfade C:/→D:/ in `lab/*` und RESUME mit-committet (Freigabe Inhaber/Leitung «alles committen»).
+- **Sicherheits-Fix** (Auftrag Sicherheitslage-Sitzung): es-toolkit im web-Lockfile 1.49.0 → 1.53.1 (CVE-2026-144776 / GHSA-mc5p-3gj7-h877,
+  CVSS 8.1, nur Lockfile, passt in ^1.39.3). Integrity von der offiziellen Registry. Probe `web/scripts/lockfile-security.test.mjs`
+  vorher rot (1.49.0), nachher grün; als `test:lockfile-security` in `ci.yml`. Prüfer sonnet: Warning, MEDIUM (Probe lief in keinem
+  Skript) behoben. Commits 0a5bba0, f1437b2. Kein Codex. An die Sicherheitslage-Sitzung gemeldet.
+- **Aufbruch 23.12.:** Rechner-Neustart in ~30 min; gesichert, nicht selbst neu gestartet, VM blieb aus.

@@ -3,10 +3,10 @@
 # Nur der committete Stand von app/ und serve.py (git archive HEAD): keine node_modules, keine ungetrackten Dateien.
 set -euo pipefail
 LAB_DIR="$(cd "$(dirname "$0")" && pwd)"
-QUELLE=${PRINTSHOP_DIR:-/c/Dev/PrintShop_one}
+QUELLE=${PRINTSHOP_DIR:-/d/Dev/PrintShop_one}
 VM=lab@10.66.0.10
-SSH=(/c/Windows/System32/OpenSSH/ssh.exe -i C:/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=C:/ArtexLab/ssh/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes)
-SCP=(/c/Windows/System32/OpenSSH/scp.exe -i C:/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=C:/ArtexLab/ssh/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes)
+SSH=(/c/Windows/System32/OpenSSH/ssh.exe -i D:/Dev/ARTEX/data/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=D:/Dev/ARTEX/data/ArtexLab/ssh/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes)
+SCP=(/c/Windows/System32/OpenSSH/scp.exe -i D:/Dev/ARTEX/data/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=D:/Dev/ARTEX/data/ArtexLab/ssh/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes)
 
 STAND=$(git -C "$QUELLE" rev-parse --short HEAD)
 TMP=$(mktemp -d)

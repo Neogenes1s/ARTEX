@@ -1,8 +1,8 @@
 ﻿# ArtexLab Phase 3 (ohne Admin, als Mitglied von Hyper-V-Administratoren): VM "artex-lab" bauen.
-# Voraussetzung: Phase 2 ist gelaufen (Switch ArtexLab), disk.raw liegt in C:\ArtexLab\vm, SSH-Schlüssel in C:\ArtexLab\ssh.
+# Voraussetzung: Phase 2 ist gelaufen (Switch ArtexLab), disk.raw liegt in D:\Dev\ARTEX\data\ArtexLab\vm, SSH-Schlüssel in D:\Dev\ARTEX\data\ArtexLab\ssh.
 # Die VM bekommt zwei Karten: "setup" am Default Switch (Internet, nur zum Einrichten) und "lab" am internen Switch.
 param(
-    [string]$Lab = 'C:\ArtexLab',
+    [string]$Lab = 'D:\Dev\ARTEX\data\ArtexLab',
     [string]$VmName = 'artex-lab',
     [int]$Cpu = 8,
     [long]$RamBytes = 16GB,

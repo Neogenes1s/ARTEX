@@ -14,15 +14,20 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   dem LLM-Filter (`ArtexLab-LLM-Filter`, 127.0.0.1:1236, portproxy 10.66.0.1:1234, fail-closed). **Filter-Autostart nach Neustart
   gemessen (startet selbst; lädt kein Modell).** Durch den Reset wieder AUS: browser-MCP-Freigabe und Traffic-Capture (bei neuem
   Auftrag neu setzen). Host-LAN jetzt 192.168.1.10 / GW 192.168.1.1.
-- **Aufbruch 11.12.:** VM `artex-lab` heruntergefahren (State Off). **Bei Ankunft:** VM starten (`Start-VM -Name artex-lab`),
-  warten bis SSH/Docker oben (Container starten von selbst), Modell laden (`lms load qwen/qwen3.8-27b --gpu max -c 32768
-  --identifier qwen/qwen3.8-27b --yes`), Filter-Probe gegen den echten Port. Erst dann ist die Umgebung wieder einsatzbereit.
+- **Projektablage ab 22.12.:** aktive Projekte unter `D:/Dev/<Projekt>`; ARTEX ist `D:/Dev/ARTEX`, Lab-Daten (SSH-Schlüssel,
+  Logs) unter `D:/Dev/ARTEX/data/ArtexLab`. Pfade C:/→D:/ in `lab/*` und RESUME umgestellt (23.12. mit-committet).
+- **23.12. Sicherheits-Fix (Auftrag Sicherheitslage-Sitzung):** es-toolkit im web-Lockfile 1.49.0 → 1.53.1
+  (CVE-2026-144776 / GHSA-mc5p-3gj7-h877, CVSS 8.1, nur Lockfile). Probe `web/scripts/lockfile-security.test.mjs` (vorher rot,
+  nachher grün), als `test:lockfile-security` in `ci.yml`. Prüfer sonnet ohne HIGH. Commits 0a5bba0, f1437b2 auf origin/lab.
+- **Aufbruch 23.12.:** Rechner-Neustart in ~30 min (Inhaber/Leitung). Gesichert, nicht selbst neu gestartet. VM war aus.
+  **Bei Ankunft:** VM starten (`Start-VM -Name artex-lab`), warten bis SSH/Docker oben, Modell laden
+  (`lms load qwen/qwen3.8-27b --gpu max -c 32768 --identifier qwen/qwen3.8-27b --yes`), Filter-Probe. Dann Meilenstein 6 (Juice Shop).
 - Selbsteinsatz (letzte 7 Tage):
-  - Oberfläche: Gestaltung vor erster Änderung in 6 von 16 Aufträgen, dazu 7 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
-  - Gedächtnis: Recall in 438 Aufträgen, passend 306, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 6 von 251 Sitzungen
-  - Spezialisten: superpowers je Sitzung mit Änderungen ausser Doku 0,7 (Ziel ≥ 1); Skill/Agent 362, davon ohne Zuruf 283
-  - Weiche: 102 Hinweise, 53 befolgt (52 %) (Ziel ≥ 80 %)
-  - Code-Commits mit Prüfung: 171 von 171 (100 %) (Ziel ≥ 80 %); Doku-Commits: 604
+  - Oberfläche: Gestaltung vor erster Änderung in 8 von 28 Aufträgen, dazu 15 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
+  - Gedächtnis: Recall in 374 Aufträgen, passend 213, genutzt 0 (0 %) (nur Beobachtung); gezielte Suche in 3 von 142 Sitzungen
+  - Spezialisten: superpowers je Sitzung mit Änderungen ausser Doku 0,4 (Ziel ≥ 1); Skill/Agent 379, davon ohne Zuruf 335
+  - Weiche: 117 Hinweise, 55 befolgt (47 %) (Ziel ≥ 80 %)
+  - Code-Commits mit Prüfung: 104 von 105 (99 %) (Ziel ≥ 80 %); Doku-Commits: 361
 
 **Nächste Schritte (Meilenstein 6) — Ziel entschieden: OWASP Juice Shop**
 1. **Vor dem Bau:** advisor-Gegenprüfung des Ansatzes (Stufe-3-Entscheid, von der frischen Sitzung zu holen — in dieser Sitzung
@@ -56,5 +61,5 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
 
 **Befehle**
 - Proben: `bash lab/proben/skripte.sh` · `python -I lab/proben/test_llm_filter.py` · gegen den echten Port `ARTEXLAB_FILTER_ZIEL=10.66.0.1:1234 python -I lab/proben/test_llm_filter.py`
-- VM: `ssh -i C:/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=C:/ArtexLab/ssh/known_hosts lab@10.66.0.10`; Ausbruchsprobe dort `bash ~/04-ausbruchsprobe.sh <Host-LAN-IP> <Gateway>` — die beiden Argumente sind die aktuelle Host-LAN-IP und ihr Gateway (zuletzt 192.168.1.10 / 192.168.1.1; wechselt mit dem Netz, per `Get-NetRoute 0.0.0.0/0` ermitteln).
+- VM: `ssh -i D:/Dev/ARTEX/data/ArtexLab/ssh/id_ed25519 -o UserKnownHostsFile=D:/Dev/ARTEX/data/ArtexLab/ssh/known_hosts lab@10.66.0.10`; Ausbruchsprobe dort `bash ~/04-ausbruchsprobe.sh <Host-LAN-IP> <Gateway>` — die beiden Argumente sind die aktuelle Host-LAN-IP und ihr Gateway (zuletzt 192.168.1.10 / 192.168.1.1; wechselt mit dem Netz, per `Get-NetRoute 0.0.0.0/0` ermitteln).
 - Modell laden: `lms load qwen/qwen3.8-27b --gpu max -c 32768 --identifier qwen/qwen3.8-27b --yes`

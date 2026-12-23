@@ -12,7 +12,7 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
 - Switch-Port-ACL der VM-Karte: alles gesperrt ausser VM → 10.66.0.1:1234 und Host → VM 22/8787; MAC-Spoofing aus, Router- und DHCP-Guard an.
 - LLM-Filter `lab/llm-filter.py` (Aufgabe `ArtexLab-LLM-Filter`, bei Anmeldung): lässt nur `GET /v1/models` und
   `POST /v1/chat/completions` mit `qwen/qwen3.8-27b` durch, schreibt den Inhalt neu (Feld-Freigabeliste), max. 4 Verbindungen,
-  Fristen. Protokoll `C:\ArtexLab\llm-filter.log`.
+  Fristen. Protokoll `D:\Dev\ARTEX\data\ArtexLab\llm-filter.log`.
   - **Stand seit 10.12. 08:32 (fail-closed):** portproxy 10.66.0.1:1234 → 127.0.0.1:1236 = Filter; LM Studio auf 127.0.0.1:1234
     (Standardport). Gemessen: Filter gestoppt → aus der VM keine Verbindung (curl 000), auch nicht zu `/system`.
   - Übergangsvariante (ohne Admin, fail-open) war Filter 1234 / LM Studio 1237; nicht mehr in Gebrauch.
@@ -23,12 +23,12 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
 
 **Stand**
 - [x] Repo-Fork geklont, Branch `lab`
-- [x] Debian-13-Cloud-Image `C:\ArtexLab\download\debian-13-generic-amd64.tar.xz` (SHA512 gegen cloud.debian.org geprüft)
+- [x] Debian-13-Cloud-Image `D:\Dev\ARTEX\data\ArtexLab\download\debian-13-generic-amd64.tar.xz` (SHA512 gegen cloud.debian.org geprüft)
 - [x] Phase 1 (Admin): Hyper-V aktiviert, Benutzer in Hyper-V-Administratoren, Aufgabe `ArtexLab-Phase2` (SYSTEM, beim Start)
 - [x] Prüfer (sonnet) über 01/02: Befunde umgesetzt (Ergebnisprüfung, Wiederholung, weitere Protokolle gesperrt, Switch-Port-ACL)
 - [x] Neustart 10.12.; Phase 2 beim ersten Versuch fertig und selbst geprüft (`C:\ProgramData\ArtexLab\phase2.log`)
 - [x] VM `artex-lab` gebaut (VHDX 150 GB, Docker 26.1.5, Compose 2.26.1); ACL, Guards, Gastdienst/KVP/VSS aus gemessen
-- [x] ARTEX in der VM gebaut (`C:\ArtexLab\artex-build.log`): Isolations-Selbsttest bestanden, Runner verbunden, Panel http://10.66.0.10:8787 vom Host HTTP 200
+- [x] ARTEX in der VM gebaut (`D:\Dev\ARTEX\data\ArtexLab\artex-build.log`): Isolations-Selbsttest bestanden, Runner verbunden, Panel http://10.66.0.10:8787 vom Host HTTP 200
 - [x] Ausbruchsprobe offen: 7 Lücken. Nach `06-abschotten.ps1`: VM und Container (artex-worker) 0 Lücken. Der Host lauscht auf
       22/135/445/3389 auf allen Adressen, also misst «dicht» die Sperre und nicht einen leeren Port.
 - [x] Berater-Gegenprobe vor «fertig»: LM Studio beantwortete aus der VM auch WebSocket-Steuerkanäle (`/system`, `/repository`,
@@ -76,7 +76,7 @@ ScriptLens, Root kann `C:\` wieder einhängen, und ARTEX nennt Desktop/WSL «nic
 **Befehle**
 - Proben auf dem Host: `bash lab/proben/skripte.sh`, `python -I lab/proben/test_llm_filter.py`,
   gegen den echten Port `ARTEXLAB_FILTER_ZIEL=10.66.0.1:1234 python -I lab/proben/test_llm_filter.py`
-- In der VM (`ssh -i C:/ArtexLab/ssh/id_ed25519 lab@10.66.0.10`): `bash ~/04-ausbruchsprobe.sh 10.143.237.129 10.143.237.126`
+- In der VM (`ssh -i D:/Dev/ARTEX/data/ArtexLab/ssh/id_ed25519 lab@10.66.0.10`): `bash ~/04-ausbruchsprobe.sh 10.143.237.129 10.143.237.126`
 
 **Grenzen (ehrlich):** Eine VM ist keine absolute Grenze (Hypervisor-Lücken). Bewusst offen: der LLM-Port 1234, nur noch zwei
 Pfade über den Filter; die Inferenz in LM Studio bleibt Angriffsfläche.
