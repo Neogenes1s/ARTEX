@@ -52,7 +52,9 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   Rechner behindern; die VM läuft ohnehin nur bei einem Auftrag, das Modell wird dann manuell geladen. Kein Änderungsbedarf am
   Autostart-Skript.
 
-**Offen beim Inhaber: keine** (die zwei MS6-Entscheide sind als Annahmen getroffen, Veto möglich).
+**Offen beim Inhaber:**
+- Zum Lesen, 24.12.: `docs/berichte/2026-12-24-stand-fuer-inhaber.md` (Antwort auf «Besteht Handlungsbedarf?», zwei Annahmen zu MS6 mit Veto,
+  Widerspruch bei der Codex-Freigabe). Empfehlung: Annahmen so lassen.
 
 **Entscheide (je eine Zeile)**
 - Hyper-V-VM statt WSL2/Docker Desktop: eigener Kernel, kein Host-Laufwerk; WSL teilt die VM mit ScriptLens (Berater, 10.12.).
