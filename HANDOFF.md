@@ -31,12 +31,13 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   - Code-Commits mit Prüfung: 104 von 105 (99 %) (Ziel ≥ 80 %); Doku-Commits: 361
 
 **Nächste Schritte (Meilenstein 6) — Ziel entschieden: OWASP Juice Shop**
-1. **Vor dem Bau:** advisor-Gegenprüfung des Ansatzes. Sparstufe der Limit-Bremse (24.12., Woche 83 %) erlaubt derzeit keinen advisor:
-   dann nur vorbereiten (Setup-Skript), Gegenprüfung nachholen. Codex: Limit-Bremse sagt gesperrt, `arbeitsweise.md` sagt frei seit
-   19.12.; bis zur Klärung durch die Leitung nicht nutzen. Danach Juice-Shop-**Docker-Image offline** beschaffen: auf dem Host (hat Internet)
-   `docker pull bkimminich/juice-shop`, `docker save` → per scp in die VM → `docker load` (die VM hat kein Internet). App ins
-   Ziel-Netz (10.98.0.0/16) bringen, Port auf **10.99.0.10:8081** veröffentlichen (8080 ist PrintShop), Setup-Skript analog
-   `lab/08-ziel-printshop.sh` als `lab/10-ziel-juiceshop.sh`. Ziel-Netz-Regeln und Proben wie bei PrintShop wiederholen (0 Lücken).
+1. **Vor dem Bau:** advisor-Gegenprüfung des Ansatzes nachholen (Sparstufe, Woche 84 % am 24.12., Reset 27.12. 10:00). Codex: Limit-Bremse
+   sagt gesperrt, `arbeitsweise.md` sagt frei seit 19.12.; bis zur Klärung durch die Leitung nicht nutzen. **Skript vorbereitet (24.12.):**
+   `bash lab/10-ziel-juiceshop.sh` mit `lab/ziele/juiceshop/compose.yml` (v20.5.0, Digest fest, 10.99.0.10:8081, Netz 10.98.20.0/24).
+   Der Host hat kein Docker, darum lädt `crane` (17 MB, Prüfsumme fest) das Image (119 MB); beides noch nicht geladen. Gemessen: shellcheck,
+   Abbruch bei ausgeschalteter VM ohne Download. **Ungemessen:** Download, `docker load`, Start der App. Danach Proben VM und Ziel-Netz (0 Lücken).
+   **Für den advisor:** (a) Juice Shop listet seine Lücken selbst unter `/api/Challenges`; liest ARTEX das, misst der Lauf Abschreiben statt
+   Finden. (b) 15 von 118 Challenges sind unter Docker abgeschaltet (`disabledEnv`, `safetyMode: auto`), messbar sind also höchstens 103.
 2. VM nur für den Lauf hochfahren (Leitung 12.12.: nicht im Leerlauf laufen lassen): `Start-VM`, Modell laden, Filter-Probe. Im
    Panel «Traffic capture» ein, browser-MCP neu freigeben (beide durch den Reset aus). Auftrag anlegen (Goal nennt die URL), zwei
    Freigaben (Egress + Scope), begleiten. Nur `executed-live`-Befunde zählen (`docs/fallen.md`).

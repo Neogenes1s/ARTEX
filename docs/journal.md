@@ -53,3 +53,12 @@
   vorher rot (1.49.0), nachher grün; als `test:lockfile-security` in `ci.yml`. Prüfer sonnet: Warning, MEDIUM (Probe lief in keinem
   Skript) behoben. Commits 0a5bba0, f1437b2. Kein Codex. An die Sicherheitslage-Sitzung gemeldet.
 - **Aufbruch 23.12.:** Rechner-Neustart in ~30 min; gesichert, nicht selbst neu gestartet, VM blieb aus.
+
+## 2026-12-24 · Meilenstein 6 vorbereitet (Juice-Shop-Skript)
+- `lab/10-ziel-juiceshop.sh` und `lab/ziele/juiceshop/compose.yml` geschrieben. Der RESUME-Weg `docker pull` auf dem Host ging nicht
+  (kein Docker auf dem Host); ersetzt durch `crane` v0.22.1 mit fester Prüfsumme, Image v20.5.0 per amd64-Digest.
+- Gemessen: `lab/proben/skripte.sh` 0 Fehler; VM aus → Exit 1 nach 10 s, nichts geladen; Digest und crane-Archiv per HEAD abrufbar (200).
+  Ungemessen: Download, Laden in der VM, Start der App. advisor wegen Sparstufe (Woche 84 %) nicht gerufen, VM nicht gestartet.
+- Offene Punkte zur Messung im RESUME: `/api/Challenges` verrät die Lücken; 15 von 118 Challenges unter Docker abgeschaltet.
+- Prüfer (sonnet): 1 HIGH, behoben. Die Startprüfung per `curl` in der VM brauchte `--interface 10.66.0.10`, sonst verwirft INPUT die
+  Antwort an 10.99.0.10. Aus den Regeln abgeleitet, in der VM ungemessen.

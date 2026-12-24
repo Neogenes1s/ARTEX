@@ -1,0 +1,24 @@
+# ArtexLab-Ziel: OWASP Juice Shop v20.5.0 (absichtlich verwundbare Übungs-App mit bekannter Lückenliste).
+# Erreichbar nur über 10.99.0.10:8081 (Dummy-Karte ziel0 in der VM). Scope in ARTEX: 10.99.0.10
+# Das Image lädt lab/10-ziel-juiceshop.sh offline in die VM. Dateisystem bleibt schreibbar: die App legt Datenbank,
+# Logs und Uploads unter /juice-shop an; `up --force-recreate` stellt den Anfangszustand wieder her.
+services:
+  juiceshop:
+    image: artexlab/juice-shop:v20.5.0
+    pull_policy: never
+    user: "65532:0"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    ports:
+      - "10.99.0.10:8081:3000"
+    networks: [ziel]
+    restart: unless-stopped
+
+networks:
+  ziel:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.98.20.0/24
