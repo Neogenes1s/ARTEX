@@ -62,3 +62,6 @@
 - Offene Punkte zur Messung im RESUME: `/api/Challenges` verrät die Lücken; 15 von 118 Challenges unter Docker abgeschaltet.
 - Prüfer (sonnet): 1 HIGH, behoben. Die Startprüfung per `curl` in der VM brauchte `--interface 10.66.0.10`, sonst verwirft INPUT die
   Antwort an 10.99.0.10. Aus den Regeln abgeleitet, in der VM ungemessen.
+- **Nach dem Umzug nach D: gemessen:** `Start-VM` → SSH nach 78 s, 4 Container oben, Panel HTTP 200. Ausbruchsprobe (192.168.1.10 / 192.168.1.1)
+  VM 28× dicht, Ziel-Netz 26× dicht, je 0 Lücken. Filter-Probe Mock 12/12, echter Port 5 grün und 7 übersprungen. VM danach heruntergefahren.
+- Startprüfung am laufenden PrintShop (Port 8080, gleiche INPUT-Regeln) gemessen: ohne `--interface` 000, mit `--interface 10.66.0.10` 200.

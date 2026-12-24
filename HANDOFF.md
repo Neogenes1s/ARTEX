@@ -20,7 +20,8 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   (CVE-2026-144776 / GHSA-mc5p-3gj7-h877, CVSS 8.1, nur Lockfile). Probe `web/scripts/lockfile-security.test.mjs` (vorher rot,
   nachher grün), als `test:lockfile-security` in `ci.yml`. Prüfer sonnet ohne HIGH. Commits 0a5bba0, f1437b2 auf origin/lab.
 - **24.12. gemessen:** Rechner neu gestartet (Boot 23.12. 15:44), VM `artex-lab` aus, Aufgabe `ArtexLab-LLM-Filter` läuft mit D:-Pfaden.
-  Seit dem Umzug nach D: ungemessen: VM-Start, Ausbruchsprobe, Filter-Probe. Vor dem ersten Lauf alle drei messen.
+  Nach dem Umzug nach D: gemessen (VM danach wieder aus): VM-Start SSH nach 78 s, 4 Container, Panel 200; Ausbruchsprobe VM und
+  Ziel-Netz 0 Lücken; Filter-Probe 12/12 (Mock) und am echten Port 5 grün, 7 übersprungen. Modell nicht geladen (GPU bei Comfy).
   **Für den Lauf:** VM starten (`Start-VM -Name artex-lab`), warten bis SSH/Docker oben, Modell laden
   (`lms load qwen/qwen3.8-27b --gpu max -c 32768 --identifier qwen/qwen3.8-27b --yes`), Filter-Probe. Dann Meilenstein 6 (Juice Shop).
 - Selbsteinsatz (letzte 7 Tage):
