@@ -1,5 +1,5 @@
 <!-- RESUME -->
-## RESUME (Stand 2026-12-10, Branch `lab`)
+## RESUME (Stand 2026-12-24, Branch `lab`)
 
 **Goal:** Abgeschottete Pentest-Umgebung, in der ARTEX unsere eigenen Apps prüft und echte Befunde liefert, ohne dass etwas aus der Sandbox ausbricht (Fork Neogenes1s/ARTEX). Meilensteine: `docs/playbook.md` (1–5 ✅, 6 in Arbeit: Modell-Qualität an OWASP Juice Shop).
 Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. Verlauf: `docs/journal.md`.
@@ -9,8 +9,8 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
 - Proben: `bash lab/proben/skripte.sh` → 0 Fehler; `python -I lab/proben/test_llm_filter.py` → 12/12 (lokale Mock); gegen den
   echten Port (`ARTEXLAB_FILTER_ZIEL=10.66.0.1:1234`) → 12 getestet, 7 übersprungen (brauchen die Mock); Ausbruchsprobe VM und Ziel-Netz → 0 Lücken.
 - Stand nach Pentest 1 (Verlauf in `docs/journal.md`): VM `artex-lab` (Hyper-V, 10.66.0.10) auf Prüfpunkt
-  `sauber 2026-12-10 10:41` zurückgesetzt — **kein Auftrag** (DB sauber), Login eingerichtet, 4 Container oben (ARTEX-Panel
-  http://10.66.0.10:8787, Ziel PrintShop_one e76e8a8a auf 10.99.0.10:8080). LM Studio `qwen/qwen3.8-27b` (32k, GPU) geladen, hinter
+  `sauber 2026-12-10 10:41` zurückgesetzt — **kein Auftrag** (DB sauber), Login eingerichtet, VM aus (nach dem Start 4 Container: ARTEX-Panel
+  http://10.66.0.10:8787, Ziel PrintShop_one e76e8a8a auf 10.99.0.10:8080). LM Studio `qwen/qwen3.8-27b` (32k, GPU), derzeit nicht als geladen geprüft, hinter
   dem LLM-Filter (`ArtexLab-LLM-Filter`, 127.0.0.1:1236, portproxy 10.66.0.1:1234, fail-closed). **Filter-Autostart nach Neustart
   gemessen (startet selbst; lädt kein Modell).** Durch den Reset wieder AUS: browser-MCP-Freigabe und Traffic-Capture (bei neuem
   Auftrag neu setzen). Host-LAN jetzt 192.168.1.10 / GW 192.168.1.1.
@@ -19,8 +19,9 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
 - **23.12. Sicherheits-Fix (Auftrag Sicherheitslage-Sitzung):** es-toolkit im web-Lockfile 1.49.0 → 1.53.1
   (CVE-2026-144776 / GHSA-mc5p-3gj7-h877, CVSS 8.1, nur Lockfile). Probe `web/scripts/lockfile-security.test.mjs` (vorher rot,
   nachher grün), als `test:lockfile-security` in `ci.yml`. Prüfer sonnet ohne HIGH. Commits 0a5bba0, f1437b2 auf origin/lab.
-- **Aufbruch 23.12.:** Rechner-Neustart in ~30 min (Inhaber/Leitung). Gesichert, nicht selbst neu gestartet. VM war aus.
-  **Bei Ankunft:** VM starten (`Start-VM -Name artex-lab`), warten bis SSH/Docker oben, Modell laden
+- **24.12. gemessen:** Rechner neu gestartet (Boot 23.12. 15:44), VM `artex-lab` aus, Aufgabe `ArtexLab-LLM-Filter` läuft mit D:-Pfaden.
+  Seit dem Umzug nach D: ungemessen: VM-Start, Ausbruchsprobe, Filter-Probe. Vor dem ersten Lauf alle drei messen.
+  **Für den Lauf:** VM starten (`Start-VM -Name artex-lab`), warten bis SSH/Docker oben, Modell laden
   (`lms load qwen/qwen3.8-27b --gpu max -c 32768 --identifier qwen/qwen3.8-27b --yes`), Filter-Probe. Dann Meilenstein 6 (Juice Shop).
 - Selbsteinsatz (letzte 7 Tage):
   - Oberfläche: Gestaltung vor erster Änderung in 8 von 28 Aufträgen, dazu 15 mit Gestaltung früher in der Sitzung (Ziel ≥ 80 %)
@@ -30,8 +31,9 @@ Aufbau, Belege und Skripte im Detail: `lab/PLAN.md`. Lehren: `docs/fallen.md`. V
   - Code-Commits mit Prüfung: 104 von 105 (99 %) (Ziel ≥ 80 %); Doku-Commits: 361
 
 **Nächste Schritte (Meilenstein 6) — Ziel entschieden: OWASP Juice Shop**
-1. **Vor dem Bau:** advisor-Gegenprüfung des Ansatzes (Stufe-3-Entscheid, von der frischen Sitzung zu holen — in dieser Sitzung
-   wegen Handoff-Schwelle übersprungen). Dann Juice-Shop-**Docker-Image offline** beschaffen: auf dem Host (hat Internet)
+1. **Vor dem Bau:** advisor-Gegenprüfung des Ansatzes. Sparstufe der Limit-Bremse (24.12., Woche 83 %) erlaubt derzeit keinen advisor:
+   dann nur vorbereiten (Setup-Skript), Gegenprüfung nachholen. Codex: Limit-Bremse sagt gesperrt, `arbeitsweise.md` sagt frei seit
+   19.12.; bis zur Klärung durch die Leitung nicht nutzen. Danach Juice-Shop-**Docker-Image offline** beschaffen: auf dem Host (hat Internet)
    `docker pull bkimminich/juice-shop`, `docker save` → per scp in die VM → `docker load` (die VM hat kein Internet). App ins
    Ziel-Netz (10.98.0.0/16) bringen, Port auf **10.99.0.10:8081** veröffentlichen (8080 ist PrintShop), Setup-Skript analog
    `lab/08-ziel-printshop.sh` als `lab/10-ziel-juiceshop.sh`. Ziel-Netz-Regeln und Proben wie bei PrintShop wiederholen (0 Lücken).
